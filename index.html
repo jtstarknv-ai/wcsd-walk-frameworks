@@ -1,0 +1,4551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCSD Walk Frameworks</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f8fb;color:#0F1A33;line-height:1.5}
+.bar{background:#0F2A4A;color:#fff;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bar h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.2px}
+.bar .sub{font-size:12px;color:#bcd0e8;margin-top:2px}
+.bar .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.bar .btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.34);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+.bar .btn:hover{background:rgba(255,255,255,.2)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 20px 70px}
+.btn{border:1px solid #cfd6e2;background:#fff;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;color:#26324a}
+.btn.pri{background:#0F2A4A;color:#fff;border-color:#0F2A4A}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:16px}
+.side{display:flex;flex-direction:column;gap:4px}
+.sidehead{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6b7486;margin:14px 0 3px;padding-left:3px}
+.sidehead:first-child{margin-top:0}
+.fitem{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid #e3e7ee;border-radius:10px;background:#fff;cursor:pointer;font-size:13.5px}
+.fitem.on{border-color:#0F2A4A;box-shadow:inset 0 0 0 1px #0F2A4A}
+.fitem .cnt{margin-left:auto;font-size:11px;color:#6b7486}
+.fhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.fhead .nm{font-size:21px;font-weight:700}
+.catbadge{display:inline-block;font-size:11.5px;font-weight:600;color:#01528A;background:#e6f1fb;border:1px solid #cfe0f3;border-radius:20px;padding:2px 11px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+.fhead .st{font-size:13px;color:#6b7486}
+.fhead .src{font-size:11.5px;color:#9aa3b2;margin-top:6px}
+.fhead .dlbtn{flex:0 0 auto;white-space:nowrap}
+.legend{margin:12px 0 16px}
+.lchip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#41506b;border:1px solid #e3e7ee;border-radius:20px;padding:4px 11px 4px 8px;margin:0 8px 8px 0;background:#fff}
+.std{margin-bottom:18px;border:1px solid #e3e7ee;border-radius:12px;overflow:hidden}
+.stdbar{color:#fff;padding:11px 15px;display:flex;align-items:center;gap:11px}
+.stdbar .code{font-weight:700;font-size:11px;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:6px;letter-spacing:.03em}
+.stdbar .nm{font-weight:700;font-size:16px}
+.stdbar .n{margin-left:auto;font-size:12px;opacity:.9}
+.stdbody{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ind{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;border:1px solid #e9ecf2;border-radius:9px;padding:11px 13px;background:#fff}
+.ileft .top{display:flex;gap:9px;align-items:baseline}
+.icode{font-weight:700;font-size:12px;min-width:46px;letter-spacing:.02em}
+.iname{font-weight:700;font-size:14.5px;color:#0F1A33}
+.art{font-size:10px;border-radius:5px;padding:1px 7px;margin-left:6px;background:#efe7f6;color:#5b3f7a;white-space:nowrap;font-weight:600}
+.idef{font-size:12.5px;color:#5b6472;margin:4px 0 0 55px;font-weight:400}
+.lookpanel{border-radius:8px;padding:9px 12px}
+.looklabel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+.lf{list-style:none;margin:0;padding:0}
+.lf li{font-size:12.5px;color:#3c4658;margin:6px 0;display:flex;gap:8px;align-items:flex-start}
+.lf .m{flex:0 0 auto;width:6px;height:6px;border-radius:2px;margin-top:6px}
+.lf .tx{font-style:italic}
+.lfphase{font-style:normal;font-weight:700}
+.lfrule{font-size:11px;color:#7a8294;font-style:normal;margin-top:2px}
+.nolf{font-size:12px;color:#b3b9c4;font-style:italic}
+#printarea{display:none}
+.pa-title{font-size:20px;font-weight:700;color:#0F2A4A}
+.pa-name{font-size:15px;font-weight:700;margin-top:3px}
+.pa-cat{font-size:11px;color:#01528A;font-weight:600;margin-top:1px}
+.pa-sub{font-size:11px;color:#666;margin-top:2px}
+.pa-meta{font-size:10px;color:#555;margin:6px 0 2px}
+.pa-src{font-size:9px;color:#999;margin-bottom:6px}
+.pa-stdbar{color:#fff;font-weight:700;font-size:13px;padding:7px 11px;margin:14px 0 0;border-radius:4px}
+#printarea table{width:100%;border-collapse:collapse;font-size:10px;margin-top:4px}
+#printarea td{border:1px solid #9aa3b2;padding:6px 7px;vertical-align:top}
+#printarea tr{break-inside:avoid}
+#printarea .hdr td{background:#eef0f4;font-weight:700}
+#printarea .chg{background:#fffdf5}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.ind{grid-template-columns:1fr}.idef{margin-left:0}}
+@media print{.bar,.wrap .layout{display:none !important}.wrap{padding:0}#printarea{display:block}.std{break-inside:avoid}body{background:#fff}}
+.fitem.muted{opacity:.45;}.fitem.muted.on{opacity:1;}.fitem.muted .cnt{opacity:.7;}.sidehead.mutedhead{color:#9aa3b2;margin-top:16px;border-top:1px dashed #d7dbe2;padding-top:12px;}
+.xwwrap{margin-top:9px;border-top:1px dashed #d7dbe2;padding-top:8px;}.xw{margin-top:7px;}.xwlabel{font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;border-left:3px solid;padding-left:7px;margin-bottom:3px;}.xw .lf{margin:0;}
+</style>
+</head>
+<body>
+<div class="bar"><div><h1>WCSD Walk Frameworks</h1><div class="sub">Color-coded by standard &middot; offline reference &middot; download to Word to edit and email back</div></div>
+<div class="hbtns"><button class="btn" data-act="wordall">Download all frameworks (Word)</button><button class="btn" data-act="print">Print / save PDF</button></div></div>
+<div class="wrap"><div id="app"></div></div>
+<script>
+var FORMS = [
+ {
+  "id": "nepf-ip",
+  "name": "NEPF IP",
+  "subtitle": "Nevada Educator Performance Framework",
+  "description": "Nevada's state-adopted framework for instructional practice. Five standards, 19 indicators, with Highly Effective Look-fors on every indicator.",
+  "accent": "teal",
+  "icon": "shield",
+  "minutes": 12,
+  "isOfficial": true,
+  "source": "Nevada Department of Education · Teacher Instructional Practice Rubric · May 2022 · Updated per SB 460 (2025). Look-fors sourced from WCSD principal-shared NEPF IP Highly Effective Look-fors reference.",
+  "standards": [
+   {
+    "code": "Standard 1",
+    "name": "New Learning is Connected to Prior Learning and Experience",
+    "indicators": [
+     {
+      "code": "1.1",
+      "name": "Teacher activates all students' initial understandings of new concepts and skills",
+      "definition": "The teacher surfaces what students already know and any misconceptions before introducing new content.",
+      "lookFors": [
+       {
+        "text": "Teacher uses multiple methods or modes to surface initial understandings"
+       },
+       {
+        "text": "Teacher attends to incomplete understandings and misconceptions"
+       },
+       {
+        "text": "Number of students contributing initial understandings"
+       },
+       {
+        "text": "Teacher uses the learning intention and success criteria with students to determine what they already know and surface misconceptions."
+       },
+       {
+        "text": "Teacher uses a tool (e.g., graphic organizer) to surface initial understandings."
+       },
+       {
+        "text": "Teacher administers a pre-assessment to determine student misconceptions."
+       }
+      ]
+     },
+     {
+      "code": "1.2",
+      "name": "Teacher makes connections explicit between previous learning and new concepts and skills for all students",
+      "definition": "The teacher names how today's learning links to earlier learning, in school and out.",
+      "lookFors": [
+       {
+        "text": "Teacher names a specific connection to previously learned content"
+       },
+       {
+        "text": "Examples bridge prior and new content"
+       },
+       {
+        "text": "Teacher explains how the learning intention for the current lesson relates to a previous learning intention."
+       },
+       {
+        "text": "Teacher uses scaffolded success criteria with students and asks them to identify their current level of understanding and provide evidence."
+       }
+      ]
+     },
+     {
+      "code": "1.3",
+      "name": "Teacher makes clear the purpose and relevance of new learning for all students",
+      "definition": "Students can answer 'What is the point?' of today's learning.",
+      "lookFors": [
+       {
+        "text": "Purpose is named at the start of the lesson"
+       },
+       {
+        "text": "Teacher references the purpose during instruction"
+       },
+       {
+        "text": "Students can articulate the purpose when asked"
+       },
+       {
+        "text": "Connections include out-of-school knowledge and experience"
+       },
+       {
+        "text": "Teacher includes a relevancy statement in the learning intention."
+       },
+       {
+        "text": "Students can articulate the learning intention and why they are learning it."
+       },
+       {
+        "text": "Students engage in reflection activities that require them to explain how learning is connected to their lives."
+       }
+      ]
+     },
+     {
+      "code": "1.4",
+      "name": "Teacher provides all students opportunities to build on or challenge initial understandings",
+      "definition": "Students revisit and revise their initial thinking as the lesson progresses.",
+      "lookFors": [
+       {
+        "text": "Multiple strategies bridge initial conceptions to targeted learning"
+       },
+       {
+        "text": "Students are given opportunities to revise their thinking"
+       },
+       {
+        "text": "Teacher revisits initial understandings during the lesson"
+       },
+       {
+        "text": "Teacher refers to the success criteria and asks students to revise or provide evidence of their current level of understanding."
+       },
+       {
+        "text": "Teacher refers back to the success criteria throughout the lesson, asking them to revise their thinking or connect what they are learning to the success criteria."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 2",
+    "name": "Learning Tasks Have High Cognitive Demand for Diverse Learners",
+    "indicators": [
+     {
+      "code": "2.1",
+      "name": "Tasks purposefully employ all students' cognitive abilities and skills",
+      "definition": "Tasks require reasoning, planning, solving, evaluating, synthesizing, comprehending, or designing.",
+      "lookFors": [
+       {
+        "text": "Task requires reasoning, problem-solving, or synthesis"
+       },
+       {
+        "text": "Task is content-specific and discipline-appropriate"
+       },
+       {
+        "text": "All students engage with the cognitive work, not just some"
+       },
+       {
+        "text": "Tasks and activities align to the learning intention and success criteria."
+       },
+       {
+        "text": "Tasks are standards-aligned and grade-level appropriate."
+       },
+       {
+        "text": "Students engage in tasks and activities that require productive struggle."
+       }
+      ]
+     },
+     {
+      "code": "2.2",
+      "name": "Tasks place appropriate demands on each student",
+      "definition": "Tasks are not one-size-fits-all. Each student is matched to appropriately challenging work.",
+      "lookFors": [
+       {
+        "text": "Task offers multiple entry points or differentiated paths"
+       },
+       {
+        "text": "Scaffolds and extensions are available"
+       },
+       {
+        "text": "Number of students engaged with appropriately challenging work"
+       },
+       {
+        "text": "Scaffolded success criteria represent various entry points for students based on their current level of understanding."
+       },
+       {
+        "text": "Students are working on grade-level tasks and are supported in accessing content through the use of temporary scaffolds."
+       }
+      ]
+     },
+     {
+      "code": "2.3",
+      "name": "Tasks progressively develop all students' cognitive abilities and skills",
+      "definition": "Tasks are not discrete. They are connected to a larger learning sequence.",
+      "lookFors": [
+       {
+        "text": "Task connects to overall goals of the lesson, unit, or standard"
+       },
+       {
+        "text": "Task supports deep rather than superficial learning"
+       },
+       {
+        "text": "Task is multi-leveled and advances thinking in connected steps"
+       },
+       {
+        "text": "Teacher has planned learning progressions that align to the standard, and the learning intention and success criteria follow the progression."
+       },
+       {
+        "text": "The task is aligned to scaffolded success criteria."
+       }
+      ]
+     },
+     {
+      "code": "2.4",
+      "name": "Teacher operates with a deep belief that all children can achieve regardless of race, perceived ability, and socio-economic status",
+      "definition": "The teacher actively ensures every student has an equitable opportunity to achieve at high levels.",
+      "lookFors": [
+       {
+        "text": "Teacher language reflects high expectations for all students"
+       },
+       {
+        "text": "All students access challenging content regardless of background"
+       },
+       {
+        "text": "Teacher has planned for all students to access grade-level TI instruction utilizing various temporary scaffolds."
+       },
+       {
+        "text": "Scaffolds are specific to the content, activity, or task."
+       },
+       {
+        "text": "Accommodations are appropriately provided for specialized populations."
+       },
+       {
+        "text": "Teacher language demonstrates a growth mindset rather than a fixed mindset."
+       },
+       {
+        "text": "Feedback to students is timely, specific, and actionable."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 3",
+    "name": "Students Engage in Meaning-Making through Discourse and Other Strategies",
+    "indicators": [
+     {
+      "code": "3.1",
+      "name": "Teacher provides opportunities for extended, productive discourse between the teacher and student(s) and among students",
+      "definition": "Engaging dialogue that externalizes thinking and focuses on creating meaning.",
+      "lookFors": [
+       {
+        "text": "Reciprocal and sustained interactions between teacher and students"
+       },
+       {
+        "text": "Students argue, explain, or critique using evidence"
+       },
+       {
+        "text": "Estimated student talk minutes / total minutes"
+       },
+       {
+        "text": "During a discussion, students respond to one another, not just back to the teacher after a question is posed."
+       },
+       {
+        "text": "Teacher plans strategic questions to drive thinking that aligns to the learning intention and success criteria."
+       },
+       {
+        "text": "Teacher uses collaborative learning techniques (think-pair-share, debate corners, fishbowl, Socratic seminar)."
+       },
+       {
+        "text": "Students are given time to process thinking independently using a variety of tools (journals, notes, graphic organizer, draw a picture or diagram)."
+       },
+       {
+        "text": "Students are given time to process thinking with their peers throughout the instructional block."
+       },
+       {
+        "text": "Teacher uses strategies to engage students in interactive discussions (A/B partners, clock partners, inside/outside circle, 5-word summary, discussion roundtable)."
+       },
+       {
+        "text": "The amount of teacher talk and student talk during the instructional block is balanced."
+       }
+      ]
+     },
+     {
+      "code": "3.2",
+      "name": "Teacher provides opportunities for all students to create and interpret multiple representations",
+      "definition": "Models, diagrams, writing, data, images, concept maps, drawings, or simulations support thinking.",
+      "lookFors": [
+       {
+        "text": "Multiple representation types are in use"
+       },
+       {
+        "text": "Students create their own representations, not just interpret given ones"
+       },
+       {
+        "text": "Students demonstrate understanding in multiple ways (choice boards, graphic organizer, journal writing, essay, slideshow, podcast, art project, analogies, concept maps)."
+       },
+       {
+        "text": "Teacher can explain why a representation was selected and how it increases cognitive demand."
+       }
+      ]
+     },
+     {
+      "code": "3.3",
+      "name": "Teacher assists all students to use existing knowledge and prior experience to make connections and recognize relationships",
+      "definition": "The teacher draws analogies between students' experiences and content.",
+      "lookFors": [
+       {
+        "text": "Teacher surfaces students' existing knowledge during the lesson"
+       },
+       {
+        "text": "Students contribute connections from personal, cultural, or language background"
+       },
+       {
+        "text": "Teacher helps students recognize relationships between ideas"
+       },
+       {
+        "text": "Students independently connect new and prior learning."
+       },
+       {
+        "text": "Students explain relationships and patterns."
+       },
+       {
+        "text": "Students describe how their thinking has changed."
+       }
+      ]
+     },
+     {
+      "code": "3.4",
+      "name": "Teacher structures the classroom environment to enable collaboration, participation, and a positive affective experience for all students",
+      "definition": "Classroom culture, norms, routines, expectations, and physical space support engagement.",
+      "lookFors": [
+       {
+        "text": "Routines and norms support participation"
+       },
+       {
+        "text": "Students value each other's contributions"
+       },
+       {
+        "text": "Physical space and resources support engagement"
+       },
+       {
+        "text": "Classroom norms support respectful discourse."
+       },
+       {
+        "text": "Students collaborate and challenge ideas respectfully."
+       },
+       {
+        "text": "Students are willing to take academic risks."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 4",
+    "name": "Students Engage in Metacognitive Activity to Increase Understanding of and Responsibility for Their Own Learning",
+    "indicators": [
+     {
+      "code": "4.1",
+      "name": "Teacher and all students understand what students are learning, why they are learning it, and how they will know if they have learned it",
+      "definition": "Learning goals, performance criteria, and purpose are communicated and visible.",
+      "lookFors": [
+       {
+        "text": "Learning goal is posted or stated"
+       },
+       {
+        "text": "Performance criteria are visible or distributed"
+       },
+       {
+        "text": "Students can articulate the goal and criteria when asked"
+       },
+       {
+        "text": "Learning intentions are posted and visible to students; students refer to them when asked what they are learning and how they will know they have learned it."
+       },
+       {
+        "text": "Success criteria are scaffolded — there is more than one success criterion for the lesson."
+       },
+       {
+        "text": "The learning intention can be accomplished during the daily lesson."
+       }
+      ]
+     },
+     {
+      "code": "4.2",
+      "name": "Teacher structures opportunities for self-monitored learning for all students",
+      "definition": "Students reflect on their learning status against goals and criteria during the lesson.",
+      "lookFors": [
+       {
+        "text": "Self-reflection tools or routines are available"
+       },
+       {
+        "text": "Reflection ties to learning goals and performance criteria"
+       },
+       {
+        "text": "Students engage in structured reflection during the lesson"
+       },
+       {
+        "text": "Teacher gives students multiple opportunities to self-monitor, self-reflect, and self-evaluate their learning and make adjustments based on the learning intention and success criteria."
+       },
+       {
+        "text": "Students can verbalize where they are in their learning based on the success criteria."
+       },
+       {
+        "text": "Students use tools to support reflection (engagement rubric, level of time-and-effort rubric, etc.)."
+       },
+       {
+        "text": "Teacher gives students feedback based on the learning intention and self-monitoring results."
+       }
+      ]
+     },
+     {
+      "code": "4.3",
+      "name": "Teacher supports all students to take actions based on the students' own self-monitoring processes",
+      "definition": "Students revise strategies based on their own evaluation of how learning is progressing.",
+      "lookFors": [
+       {
+        "text": "Students take observable actions based on self-assessment (notes, reorganizing, seeking help)"
+       },
+       {
+        "text": "Teacher provides time and structure for strategy use"
+       },
+       {
+        "text": "Students revise their learning strategies during the lesson"
+       },
+       {
+        "text": "Students seek feedback from their teacher to support their learning."
+       },
+       {
+        "text": "Teacher gives students multiple opportunities to self-monitor, self-reflect, and self-evaluate their learning and make adjustments based on the learning intention and success criteria."
+       },
+       {
+        "text": "Teacher provides feedback to students throughout the lesson based on formative assessment results."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 5",
+    "name": "Assessment is Integrated into Instruction",
+    "indicators": [
+     {
+      "code": "5.1",
+      "name": "Teacher plans on-going learning opportunities based on evidence of all students' current learning status",
+      "definition": "Lesson plans reflect what students currently know and are able to do.",
+      "lookFors": [
+       {
+        "text": "Tasks reference prior evidence of student learning status"
+       },
+       {
+        "text": "Differentiated entry points accommodate multiple learning levels"
+       },
+       {
+        "text": "Teacher has planned a formative assessment for each scaffolded success criterion and uses this data to make plans for instruction."
+       }
+      ]
+     },
+     {
+      "code": "5.2",
+      "name": "Teacher aligns assessment opportunities with learning goals and performance criteria",
+      "definition": "Assessment strategies match what students are supposed to learn.",
+      "lookFors": [
+       {
+        "text": "Learning goals are clearly specified (concepts, skills, standards)"
+       },
+       {
+        "text": "Performance criteria indicate successful accomplishment"
+       },
+       {
+        "text": "Multiple assessment strategies account for learner differences"
+       },
+       {
+        "text": "Teacher seeks evidence from students that is aligned to the learning intention and success criteria."
+       }
+      ]
+     },
+     {
+      "code": "5.3",
+      "name": "Teacher structures opportunities to generate evidence of learning during the lesson of all students",
+      "definition": "Evidence is gathered through tasks, discussions, conferencing, and observation.",
+      "lookFors": [
+       {
+        "text": "Multiple, varied opportunities to generate evidence (tasks, discussion, conferencing)"
+       },
+       {
+        "text": "Evidence-generation reaches all students, not just volunteers"
+       },
+       {
+        "text": "Number of distinct check-for-understanding moves observed"
+       },
+       {
+        "text": "Teacher seeks evidence from students that is aligned to the learning intentions and success criteria."
+       }
+      ]
+     },
+     {
+      "code": "5.4",
+      "name": "Teacher adapts actions based on evidence generated in the lesson for all students",
+      "definition": "Instruction shifts based on what the evidence shows.",
+      "lookFors": [
+       {
+        "text": "Teacher adjusts instruction in response to evidence"
+       },
+       {
+        "text": "Teacher provides feedback to students based on evidence"
+       },
+       {
+        "text": "Teacher uses evidence to inform subsequent planning"
+       },
+       {
+        "text": "Feedback provided is aligned to formative assessment and the learning intention and success criteria."
+       },
+       {
+        "text": "Teacher adjusts a lesson based on checks for understanding."
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "focuses": [
+   {
+    "id": "reveal",
+    "label": "Reveal Math",
+    "color": "sage",
+    "indicators": {
+     "1.1": [
+      {
+       "text": "A Number Routine, Notice & Wonder, or curriculum-designed opener is the warm-up.",
+       "rule": "Observer can name the Reveal-specific opener in use — not a generic worksheet or unrelated review."
+      },
+      {
+       "text": "Teacher poses an open question and takes multiple student responses before formalizing an approach.",
+       "rule": "Observer hears at least two distinct student responses to one question before the teacher names a 'right' approach."
+      },
+      {
+       "text": "Student ideas are recorded publicly during the opener.",
+       "rule": "Observer sees student ideas on a chart, whiteboard, or document camera in student or teacher handwriting."
+      },
+      {
+       "text": "Students share initial strategies before the teacher demonstrates.",
+       "rule": "Observer hears students explain their thinking before the teacher shows a procedure."
+      },
+      {
+       "text": "Misconceptions surfaced earlier are revisited later in the lesson.",
+       "rule": "Observer hears the teacher return to a student idea or misconception named earlier in the visit."
+      }
+     ],
+     "2.1": [
+      {
+       "text": "Students work the Reveal task themselves before the teacher demonstrates a procedure.",
+       "rule": "Observer sees students attempting the task before being shown how — investigation precedes demonstration."
+      },
+      {
+       "text": "When students get stuck, the teacher prompts or asks a question rather than supplying the answer.",
+       "rule": "Observer hears the teacher's first response to a stuck student be a question, a hint, or 'try X' — not the answer."
+      },
+      {
+       "text": "Students use precise mathematical vocabulary in their work or talk.",
+       "rule": "Observer hears at least two students use a content-specific math term (e.g., 'denominator,' 'array,' 'equation') in context."
+      },
+      {
+       "text": "Students engage in a Standard for Mathematical Practice — reasoning, modeling, argument, or precision.",
+       "rule": "Observer can name the specific practice and point to student behavior or work that shows it."
+      },
+      {
+       "text": "The real-world context of the Reveal task is preserved in the student work.",
+       "rule": "Student work shows the context (e.g., units, story setup, real referent) — not just stripped numbers."
+      },
+      {
+       "text": "The task requires reasoning or problem-solving, not only computing a procedure.",
+       "rule": "Observer can describe what students must decide, choose, or justify — not only what they must calculate."
+      }
+     ],
+     "2.3": [
+      {
+       "text": "The Reveal lesson phase visible during the walkthrough matches the day's lesson plan.",
+       "rule": "Observer can identify which Reveal phase is happening; it aligns with where the teacher is in the curriculum sequence."
+      },
+      {
+       "text": "Materials in use are from Reveal — not pulled from outside the curriculum for the core lesson.",
+       "rule": "Student handouts, slides, manipulatives, and prompts in use are Reveal materials or directly aligned to the day's Reveal lesson."
+      },
+      {
+       "text": "Teacher references the unit's larger goal or the math 'story' connecting today to prior days.",
+       "rule": "Observer hears the teacher say where this lesson sits in the unit, or how today builds on what came before."
+      },
+      {
+       "text": "Practice tasks come from the Reveal lesson, not random spiral review from outside.",
+       "rule": "Practice problems trace to today's Reveal lesson or its named practice set."
+      },
+      {
+       "text": "Anchor charts, vocabulary, or routines posted in the room match the current Reveal unit.",
+       "rule": "Observer can identify at least one posted artifact (anchor chart, word wall, routine prompt) tied to the current unit."
+      }
+     ],
+     "3.1": [
+      {
+       "text": "Students explain their thinking aloud — to a partner, group, or the class.",
+       "rule": "Observer hears at least three students give explanations of their reasoning, not just answers."
+      },
+      {
+       "text": "Teacher asks 'Why?' or 'How do you know?' or 'Can someone build on that?'",
+       "rule": "Observer hears these specific question types — not only yes/no or recall questions."
+      },
+      {
+       "text": "Equity-of-voice tool is used (random selection, equity sticks, popsicle sticks, structured turn-taking).",
+       "rule": "Observer sees a tool or routine that distributes participation beyond hand-raisers."
+      },
+      {
+       "text": "Teacher gives at least 3 seconds of wait time after asking a question.",
+       "rule": "Observer can count to three (or longer) between the question and the teacher accepting/calling on a response."
+      },
+      {
+       "text": "Students respond to each other, not only to the teacher.",
+       "rule": "Observer hears at least one student respond directly to another student's statement (agree, disagree, add on)."
+      },
+      {
+       "text": "Sentence stems or math-talk moves are posted and used.",
+       "rule": "Stems are visible AND observer hears at least one student use one ('I agree because...', 'I want to add on...')."
+      }
+     ],
+     "3.2": [
+      {
+       "text": "Reveal manipulatives, virtual tools, or curriculum-provided models are in student use.",
+       "rule": "Observer sees students physically using base-ten blocks, fraction tiles, virtual tools, or other Reveal-aligned manipulatives."
+      },
+      {
+       "text": "Students represent their thinking in more than one form.",
+       "rule": "Student work or talk shows at least two of: drawing, equation, words, table, model, gesture — for the same problem."
+      },
+      {
+       "text": "A visual math model (bar model, number line, array, ten-frame) is present in instruction or student work.",
+       "rule": "Observer can point to at least one named model in the lesson materials or in student work."
+      },
+      {
+       "text": "Teacher prompts students to translate between representations.",
+       "rule": "Observer hears the teacher ask something like 'Show that with a model' or 'How could you write that as an equation?'"
+      },
+      {
+       "text": "Student work across the class shows more than one strategy.",
+       "rule": "Looking at student work in the room, the observer sees at least two distinct strategies for the same task."
+      }
+     ],
+     "5.3": [
+      {
+       "text": "Exit Ticket or On My Own from the Reveal lesson is administered.",
+       "rule": "Observer sees the Reveal Exit Ticket or On My Own task in use — not a substitute or skipped."
+      },
+      {
+       "text": "Teacher circulates and gathers evidence during student work time.",
+       "rule": "Observer sees the teacher visit at least three students or groups during work time, looking at work or listening."
+      },
+      {
+       "text": "A quick check is used during instruction (thumbs, whiteboards, structured talk, polling).",
+       "rule": "Observer sees at least one whole-class check beyond calling on individuals."
+      },
+      {
+       "text": "Teacher records observations during the lesson.",
+       "rule": "Observer sees the teacher noting student work on a clipboard, tablet, sticky note, or seating chart."
+      },
+      {
+       "text": "Reveal assessment items are used as designed, not replaced with simpler checks.",
+       "rule": "Items in use match the Reveal Exit Ticket or On My Own in both content and rigor."
+      }
+     ],
+     "5.4": [
+      {
+       "text": "Differentiated tasks from Reveal — intervention, extension, on-level — are in use.",
+       "rule": "Observer sees students working on different Reveal-aligned tasks based on data, not the same task."
+      },
+      {
+       "text": "Small-group instruction or conference is happening during work time.",
+       "rule": "Observer sees the teacher with a small group or individual student doing targeted instruction, not just monitoring."
+      },
+      {
+       "text": "Feedback to students names the math specifically.",
+       "rule": "Observer hears the teacher's feedback include a math term, a step, or a strategy — not only 'good job.'"
+      },
+      {
+       "text": "Teacher pace adjusts when most students show confusion.",
+       "rule": "Observer sees the teacher slow down, re-teach, or pull back when the class signal shows widespread confusion."
+      },
+      {
+       "text": "Student groupings reflect what students showed in recent lessons, not fixed ability labels.",
+       "rule": "Teacher, when asked, can name the data that put students in their current group OR groupings have changed within the unit."
+      }
+     ]
+    }
+   },
+   {
+    "id": "clarity",
+    "label": "Teacher Clarity",
+    "color": "gold",
+    "indicators": {
+     "1.3": [
+      {
+       "text": "Teacher names how today's learning connects to a larger unit, standard, or longer-term goal.",
+       "rule": "Observer hears the teacher reference the unit, the standard, or where this lesson sits in the sequence."
+      },
+      {
+       "text": "Students, when asked, give a reason this learning matters.",
+       "rule": "Two or more students name a real-world application, a future lesson connection, or a prior-learning link."
+      },
+      {
+       "text": "The grade-level standard is referenced or posted.",
+       "rule": "Standard code or text appears on the board, in materials, or is named by the teacher."
+      },
+      {
+       "text": "Teacher links today's lesson to a prior or upcoming lesson.",
+       "rule": "Observer hears the teacher reference yesterday's work, last week's work, or what comes next."
+      },
+      {
+       "text": "Purpose statements are stated in language multilingual learners can access — short sentences with visual support.",
+       "rule": "If multilingual learners are in the room, the 'why' is visible in writing AND said aloud, with a visual support or example."
+      }
+     ],
+     "2.3": [
+      {
+       "text": "The task's cognitive level matches the rigor of the grade-level standard (DOK).",
+       "rule": "Observer can name the DOK level of the student task and it equals or exceeds the DOK of the posted intention."
+      },
+      {
+       "text": "Students do the cognitive work named in the learning intention.",
+       "rule": "If the intention is 'analyze,' students are analyzing — not selecting, copying, or matching."
+      },
+      {
+       "text": "The task lets students produce evidence of the posted success criteria.",
+       "rule": "Looking at the task, the observer can name what student output would demonstrate the criteria."
+      },
+      {
+       "text": "Task complexity moves from supported to independent across the lesson.",
+       "rule": "Within the visit, the observer sees students working with less teacher scaffold than at the start, OR the teacher signals the move is planned."
+      },
+      {
+       "text": "On-grade-level work is present in the visit.",
+       "rule": "Observer sees at least one task that matches the grade-level standard's expectations — not a backfilled lower-grade substitute."
+      }
+     ],
+     "4.1": [
+      {
+       "text": "Learning intention is posted in student-facing language and visible from where students sit.",
+       "rule": "A written intention is on a board, screen, or chart — student-facing, readable from student seats."
+      },
+      {
+       "text": "Success criteria are posted with the learning intention.",
+       "rule": "Criteria are written down (slide, chart, screen) — describe what proficiency looks like, not what students will do."
+      },
+      {
+       "text": "Teacher names the learning intention aloud at least once during the visit.",
+       "rule": "Observer hears the teacher say what students are learning, not only what they are doing."
+      },
+      {
+       "text": "Students, when asked, name what they are learning today.",
+       "rule": "Two or more students give an answer that matches the posted intention, in their own words."
+      },
+      {
+       "text": "Students, when asked, describe what success looks like.",
+       "rule": "Two or more students name at least one criterion or describe what 'done well' looks like."
+      },
+      {
+       "text": "Learning intention names a concept, skill, or standard — not an activity.",
+       "rule": "The intention starts with a verb tied to learning ('compare,' 'explain,' 'model') — not a task ('finish page 47')."
+      },
+      {
+       "text": "The 'why' of the learning is stated aloud or posted.",
+       "rule": "Observer hears or sees a reason — a real-world use, a future lesson connection, or a prior-learning bridge."
+      }
+     ],
+     "4.2": [
+      {
+       "text": "Students self-assess against the success criteria during the lesson.",
+       "rule": "Observer sees students mark a rubric, color-code work, place themselves on a continuum, or otherwise rate against criteria."
+      },
+      {
+       "text": "Self-monitoring tools are visible and in active use.",
+       "rule": "Checklists, rubrics, learning trackers, or 'I can' statements are visible AND students are using them — not just posted."
+      },
+      {
+       "text": "Students name where they are in their learning relative to the criteria.",
+       "rule": "Two or more students, when asked, place themselves against a criterion ('I can do X but not yet Y')."
+      },
+      {
+       "text": "Students name what they still need to learn or practice.",
+       "rule": "Two or more students, when asked, identify a specific next step tied to the criteria."
+      },
+      {
+       "text": "Reflection time is structured into the lesson with a specific prompt.",
+       "rule": "Observer hears or sees a reflection prompt tied to the day's criteria — not a generic 'how did it go?'"
+      }
+     ],
+     "5.2": [
+      {
+       "text": "The check for understanding measures the posted learning intention.",
+       "rule": "Observer can match the question, prompt, or task to the posted intention — same concept, same skill."
+      },
+      {
+       "text": "Exit ticket, prompt, or task directly assesses the posted success criteria.",
+       "rule": "Each criterion is testable by what the assessment asks students to produce."
+      },
+      {
+       "text": "Assessment cognitive level matches the intention's cognitive level (DOK).",
+       "rule": "If the intention is at DOK 3, the assessment item requires DOK 3 — not recall."
+      },
+      {
+       "text": "Students know which task counts as the assessment.",
+       "rule": "Two or more students, when asked, can identify the exit ticket, prompt, or task the teacher will look at."
+      },
+      {
+       "text": "A rubric, exemplar, or worked model is present.",
+       "rule": "Observer sees a posted rubric, an anchor paper, or a worked model that clarifies what 'meeting the criteria' looks like."
+      }
+     ],
+     "5.4": [
+      {
+       "text": "Teacher gives criteria-referenced feedback aloud.",
+       "rule": "Observer hears feedback that names a specific criterion — for example, 'You showed [criterion] when you...'"
+      },
+      {
+       "text": "Feedback tells students what to do next, not only what they did.",
+       "rule": "Observer hears the teacher name a next step, a strategy to try, or a specific revision."
+      },
+      {
+       "text": "Teacher checks for understanding before moving to the next lesson phase.",
+       "rule": "Observer sees a check — thumbs, whiteboards, exit prompt, conference — between phases of the lesson."
+      },
+      {
+       "text": "Teacher names a different next step for at least two different students.",
+       "rule": "Observer hears or sees the teacher give a differentiated next step (not the same direction to everyone)."
+      },
+      {
+       "text": "Small-group, conference, or differentiated task happens during the visit.",
+       "rule": "Observer sees at least one student or group receiving a different task or instruction based on observed evidence."
+      }
+     ]
+    }
+   },
+   {
+    "id": "visible",
+    "label": "Visible Learning",
+    "color": "plum",
+    "indicators": {
+     "1.1": [
+      {
+       "text": "Teacher uses an opener that surfaces what students already know about the topic.",
+       "rule": "Observer sees a prompt, question, routine, or task at the lesson opening that elicits prior knowledge — not a recap of yesterday."
+      },
+      {
+       "text": "Student prior knowledge is recorded publicly and used during instruction.",
+       "rule": "Observer sees student ideas captured (chart, board, sticky notes) AND the teacher refers back to them during the lesson."
+      },
+      {
+       "text": "New content is introduced in chunks that connect to what students just said or showed.",
+       "rule": "Observer hears the teacher make at least one explicit bridge from a student-named idea to the new content."
+      },
+      {
+       "text": "Teacher manages cognitive load — limits new information to what working memory can hold.",
+       "rule": "Observer can describe the chunking: students see one new idea or step at a time, not multiple novel terms or steps stacked."
+      }
+     ],
+     "2.1": [
+      {
+       "text": "The task gives students initial difficulty but is within reach.",
+       "rule": "Observer sees students attempting the task with effort — not finishing in seconds AND not abandoning it."
+      },
+      {
+       "text": "Students are working in academic learning time (engaged with the task, succeeding).",
+       "rule": "At any sampled moment, more than 80 percent of students are visibly working on the assigned academic task and producing."
+      },
+      {
+       "text": "Practice is deliberate — students are working on a specific aspect with feedback, not generic repetition.",
+       "rule": "Observer can name what students are practicing AND identify where feedback or guidance is built in."
+      },
+      {
+       "text": "Teacher signals a clear, attainable short-term goal for the task.",
+       "rule": "Students know what they are trying to accomplish in this work period — observable in posted timer, target, or stated goal."
+      }
+     ],
+     "3.3": [
+      {
+       "text": "Teacher models the thinking or process aloud, naming what they are doing.",
+       "rule": "Observer hears the teacher narrate their reasoning ('First I... because...', 'I notice... so I...') — not only show the answer."
+      },
+      {
+       "text": "Teacher demonstrates progressive steps, not the finished product.",
+       "rule": "The demonstration is broken into observable steps a student could imitate — not a single completed example."
+      },
+      {
+       "text": "Teacher highlights what students should attend to in the model.",
+       "rule": "Observer hears the teacher direct attention to a specific feature ('Watch what I do here', 'Notice that I...')."
+      },
+      {
+       "text": "Guided practice follows the model, with the teacher checking student attempts.",
+       "rule": "Observer sees students attempt the modeled skill while the teacher monitors and corrects in real time."
+      },
+      {
+       "text": "Teacher reviews relevant prior learning before introducing new content.",
+       "rule": "Observer hears or sees a brief, structured review of prior content — not a skipped opening."
+      }
+     ],
+     "3.4": [
+      {
+       "text": "Teacher responds to a student error by working with the error, not removing it.",
+       "rule": "Observer sees the teacher use a wrong answer to teach (revoice, ask follow-up, invite class to weigh in) — not skip past it or correct without explanation."
+      },
+      {
+       "text": "Students ask the teacher for help during the lesson.",
+       "rule": "Observer sees at least one student raise a hand, approach the teacher, or otherwise help-seek without negative consequence."
+      },
+      {
+       "text": "Students help each other with the academic work.",
+       "rule": "Observer sees at least one peer-to-peer help interaction tied to the content — not only social talk."
+      },
+      {
+       "text": "Teacher names errors as part of learning, aloud, at least once.",
+       "rule": "Observer hears the teacher reframe an error ('That's useful — let's look at why...', 'Mistakes are how we figure this out')."
+      },
+      {
+       "text": "Classroom routines for participation are visible and in use.",
+       "rule": "Observer can identify the participation structure in use (turn-and-talk, equity sticks, structured share-out) — not freelance hand-raising only."
+      }
+     ],
+     "4.1": [
+      {
+       "text": "Learning intention names a learning outcome at the surface OR deep level of understanding.",
+       "rule": "The posted intention names knowing, doing, or relating — observer can tell whether today targets surface (acquire) or deep (relate/extend) learning."
+      },
+      {
+       "text": "Success criteria are posted in language students can use to judge their own work.",
+       "rule": "Criteria are written as observable indicators a student could check ('I have explained why...', 'My model shows...')."
+      },
+      {
+       "text": "Students, when asked, name what they are learning AND what success will look like.",
+       "rule": "Two or more students give both pieces — what they are learning and what they will show to demonstrate it."
+      },
+      {
+       "text": "Teacher communicates the learning intention more than once during the visit, in more than one form.",
+       "rule": "Observer hears or sees the intention reinforced (spoken, posted, restated, or referenced on a student artifact)."
+      }
+     ],
+     "4.2": [
+      {
+       "text": "Students use a tool to monitor their progress against criteria during the lesson.",
+       "rule": "Observer sees students using a rubric, learning continuum, checklist, or self-rating against the day's criteria."
+      },
+      {
+       "text": "Students name what they need next based on their self-assessment.",
+       "rule": "Two or more students, when asked, identify a specific next step tied to the criteria — not 'I need to try harder.'"
+      },
+      {
+       "text": "Teacher prompts metacognition aloud.",
+       "rule": "Observer hears the teacher ask 'How do you know you have it?', 'What strategy are you using?', or similar."
+      },
+      {
+       "text": "Students revise their work based on their own self-check.",
+       "rule": "Observer sees at least one student revise, re-do, or change work without being told to by the teacher."
+      }
+     ],
+     "5.3": [
+      {
+       "text": "Teacher gathers evidence of learning from more than one student during the visit.",
+       "rule": "Observer sees the teacher collect evidence (work, response, talk) from at least three students or groups during the visit."
+      },
+      {
+       "text": "A whole-class check happens during the lesson, not only at the end.",
+       "rule": "Observer sees at least one check (whiteboards, thumbs, structured talk, poll, all-write) before the closing task."
+      },
+      {
+       "text": "Teacher uses evidence to adjust the lesson within the visit.",
+       "rule": "Observer sees a visible adjustment — re-explain, regroup, slow down, change example — tied to what students just showed."
+      }
+     ],
+     "5.4": [
+      {
+       "text": "Feedback to students names a criterion or a specific feature of the work — not 'good job' or 'nice.'",
+       "rule": "Observer hears at least one feedback statement that references a criterion, a step, a strategy, or a specific element of the work."
+      },
+      {
+       "text": "Feedback tells students what to do next, not only how they did.",
+       "rule": "Observer hears the teacher name a next move, a revision, or a strategy to try — answering 'Where to next?'"
+      },
+      {
+       "text": "Feedback addresses the task, the process, or the student's self-regulation — not the student as a person.",
+       "rule": "Feedback names what was done or how to do it, not who the student is ('You're so smart' = absent; 'Your strategy was...' = present)."
+      },
+      {
+       "text": "Praise, when given, is separated from informational feedback.",
+       "rule": "Observer can distinguish a praise statement from a feedback statement — they are not blended in the same sentence."
+      },
+      {
+       "text": "Teacher seeks feedback from students about their learning during the lesson.",
+       "rule": "Observer hears the teacher ask students what they understand, what is confusing, or where they are stuck."
+      }
+     ]
+    }
+   },
+   {
+    "id": "language",
+    "label": "Language Supports",
+    "color": "navy",
+    "indicators": {
+     "2.2": [
+      {
+       "text": "Multilingual learners are working on the same content as peers, with language scaffolds.",
+       "rule": "Observer sees ML-identified students engaged in the day's content task — with scaffolds (sentence frames, partner, visuals) — not a different, lower-level task."
+      },
+      {
+       "text": "Proficiency-appropriate supports are in use (chunked text, visuals, frames, partner work).",
+       "rule": "Observer can name at least one specific scaffold for ML students visible in the current task."
+      },
+      {
+       "text": "Students have an opportunity to produce language — speaking or writing — during the visit.",
+       "rule": "Observer sees ML-identified students speak more than a one-word answer OR write more than a fill-in blank during the visit."
+      },
+      {
+       "text": "Graphic organizers structure thinking before student talk or writing.",
+       "rule": "Observer sees a graphic organizer in use AND linked to a student speaking or writing task."
+      }
+     ],
+     "3.1": [
+      {
+       "text": "Structured student-to-student discussion happens during the visit.",
+       "rule": "Observer sees a turn-and-talk, partner work, or structured group discussion — not only teacher-led Q&A."
+      },
+      {
+       "text": "Language frames or sentence stems are visible and used.",
+       "rule": "Stems are posted AND observer hears at least one student use one ('I agree with ___ because...')."
+      },
+      {
+       "text": "At least one question asked of students requires a full sentence to answer.",
+       "rule": "Observer hears a question that cannot be answered with yes/no or a single word."
+      },
+      {
+       "text": "Teacher models the academic language students are expected to use.",
+       "rule": "Observer hears the teacher use the target vocabulary or sentence structure in context, more than once."
+      },
+      {
+       "text": "Wait time of 3+ seconds is given before calling on a student.",
+       "rule": "Observer can count to three between the question and the response."
+      },
+      {
+       "text": "Active listening is required and structured.",
+       "rule": "Observer sees or hears a structure that requires students to attend to a peer ('Tell me what your partner said,' 'Add on to what ___ said')."
+      }
+     ],
+     "3.2": [
+      {
+       "text": "Visuals, realia, or graphic organizers are present and tied to the lesson content.",
+       "rule": "Observer can point to a visual support directly linked to today's content — not generic décor."
+      },
+      {
+       "text": "Anchor charts include visual supports, not only text.",
+       "rule": "Posted charts include images, icons, color-coding, or examples — not solid text walls."
+      },
+      {
+       "text": "Manipulatives or concrete objects are available and used during instruction.",
+       "rule": "Students are physically using or referencing the manipulatives during the lesson."
+      },
+      {
+       "text": "Key vocabulary is paired with a visual or example.",
+       "rule": "Each posted target word has a picture, example sentence, or icon attached — not a definition alone."
+      },
+      {
+       "text": "Students show their thinking in more than one mode.",
+       "rule": "Observer sees student output in at least two of: drawing, writing, speaking, gesture, model."
+      }
+     ],
+     "3.3": [
+      {
+       "text": "Teacher names a cognate when target vocabulary has one in students' home languages.",
+       "rule": "Observer hears the teacher say something like 'In Spanish this is ___, almost the same word' for a relevant term."
+      },
+      {
+       "text": "Students share an experience or example from their own life tied to the content.",
+       "rule": "Observer hears at least one student make a personal or cultural connection invited or accepted by the teacher."
+      },
+      {
+       "text": "Bridges between everyday and academic language are made aloud.",
+       "rule": "Observer hears the teacher translate between an everyday word and an academic term ('We say ___ in talking; in math we call it ___')."
+      },
+      {
+       "text": "Home language is treated as a resource students may use.",
+       "rule": "Observer sees or hears students use home language for thinking, planning, or peer talk without correction or penalty."
+      }
+     ],
+     "3.4": [
+      {
+       "text": "Environmental print supports the day's language demands.",
+       "rule": "Word walls, anchor charts, or labels visible in the room match what students are being asked to read, say, or write today."
+      },
+      {
+       "text": "Anchor charts in the room show student work or student language.",
+       "rule": "At least one posted chart includes student writing, student examples, or student-generated language — not teacher-only text."
+      },
+      {
+       "text": "Accountability structures distribute participation beyond hand-raisers.",
+       "rule": "Observer sees a structure in use (numbered heads, equity sticks, group roles, structured share-out) — not only volunteer participation."
+      }
+     ],
+     "4.1": [
+      {
+       "text": "Both a content objective AND a language objective are posted.",
+       "rule": "Two distinct objectives are visible — one names the content learning, one names the language students will use."
+      },
+      {
+       "text": "The language objective names a language function (explain, describe, compare, justify).",
+       "rule": "Observer sees a verb that names language use — not 'use vocabulary words' as a generic standalone."
+      },
+      {
+       "text": "Target academic vocabulary is identified and accessible.",
+       "rule": "Today's target words are visible (word wall, slide, anchor chart) with student-facing definitions or images."
+      },
+      {
+       "text": "Success criteria for language production are visible.",
+       "rule": "Students can see what their spoken or written language should include (sentence frame, model paragraph, criteria list)."
+      },
+      {
+       "text": "Students, when asked, name both what they are learning AND the language they need to use.",
+       "rule": "Two or more students give both pieces — content and language."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "nepf-pr",
+  "name": "NEPF PR",
+  "subtitle": "Nevada Educator Performance Framework",
+  "description": "Five standards covering commitment to the school community, reflective practice, professional obligations, family engagement, and student perception of the classroom.",
+  "accent": "amber",
+  "icon": "compass",
+  "minutes": 10,
+  "isOfficial": true,
+  "source": "Nevada Department of Education · Teacher Professional Responsibilities Standards · May 2022 · Updated per SB 460 (2025).",
+  "standards": [
+   {
+    "code": "Standard 1",
+    "name": "Commitment to the School Community",
+    "indicators": [
+     {
+      "code": "1.1",
+      "name": "Teacher takes an active role on the instructional team and collaborates with colleagues to improve instruction for all students",
+      "definition": "The teacher engages in collaborative and reflective practices with peers to improve instruction.",
+      "lookFors": [
+       {
+        "text": "Active engagement in collaborative, reflective practice with colleagues"
+       },
+       {
+        "text": "Participation in grade-level, departmental, or PLC meetings"
+       },
+       {
+        "text": "Mentors other teachers formally or informally"
+       }
+      ]
+     },
+     {
+      "code": "1.2",
+      "name": "Teacher takes an active role in building a professional culture that supports school and district initiatives",
+      "definition": "The teacher invests time and energy in supporting school and district initiatives.",
+      "lookFors": [
+       {
+        "text": "Supports the School Improvement Plan in planning, instruction, and monitoring"
+       },
+       {
+        "text": "Dedicates time to district or school initiatives"
+       },
+       {
+        "text": "Participates in confirmatory or required professional development"
+       }
+      ]
+     },
+     {
+      "code": "1.3",
+      "name": "Teacher takes an active role in cultivating a safe, learning-centered school culture and community that maintains high expectations for all students",
+      "definition": "The teacher promotes positive interpersonal relationships and high expectations across the building.",
+      "lookFors": [
+       {
+        "text": "Promotes positive interpersonal relationships among students and staff"
+       },
+       {
+        "text": "Emphasizes pride in self, school, and community"
+       },
+       {
+        "text": "Models high personal and professional standards"
+       },
+       {
+        "text": "Maintains high academic and behavioral expectations for all students"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 2",
+    "name": "Reflection on Professional Practice and Growth",
+    "indicators": [
+     {
+      "code": "2.1",
+      "name": "Teacher seeks out feedback from instructional leaders and colleagues and uses a variety of data to self-reflect on his or her practice",
+      "definition": "The teacher actively gathers feedback and data to drive self-improvement.",
+      "lookFors": [
+       {
+        "text": "Participates in peer observations and reflection"
+       },
+       {
+        "text": "Integrates student achievement data into self-assessment"
+       },
+       {
+        "text": "Examines student work with colleagues to analyze and adjust instruction"
+       }
+      ]
+     },
+     {
+      "code": "2.2",
+      "name": "Teacher pursues aligned professional learning opportunities to support improved instructional practice across the school community",
+      "definition": "The teacher participates in ongoing PD aligned with school and personal growth goals.",
+      "lookFors": [
+       {
+        "text": "Participates in ongoing professional development"
+       },
+       {
+        "text": "Applies new knowledge and skills in the classroom"
+       },
+       {
+        "text": "Shares current educational research and best practices with colleagues"
+       }
+      ]
+     },
+     {
+      "code": "2.3",
+      "name": "Teacher takes an active role in mentoring colleagues and pursues teacher leadership opportunities",
+      "definition": "The teacher serves as a mentor or pursues leadership roles that contribute to the school community.",
+      "lookFors": [
+       {
+        "text": "Serves as cooperating teacher or mentors new teachers"
+       },
+       {
+        "text": "Takes leadership role in PD, committees, or decisions"
+       },
+       {
+        "text": "Participates in district-wide advisory groups or professional organizations"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 3",
+    "name": "Professional Obligations",
+    "indicators": [
+     {
+      "code": "3.1",
+      "name": "Teacher models and advocates for fair, equitable, and appropriate treatment of all students and families",
+      "definition": "The teacher actively meets the diverse learning needs of students and addresses inequities.",
+      "lookFors": [
+       {
+        "text": "Cognizant of the need for equitable treatment of all students, including those with disabilities or other special needs"
+       },
+       {
+        "text": "Meets individual learning needs to maximize each student's outcome"
+       },
+       {
+        "text": "Utilizes appropriate resources to address issues of inequality"
+       }
+      ]
+     },
+     {
+      "code": "3.2",
+      "name": "Teacher models integrity in all interactions with colleagues, students, families, and the community",
+      "definition": "The teacher acts with honesty, professional judgment, courtesy, and sensitivity.",
+      "lookFors": [
+       {
+        "text": "Demonstrates the highest standards of professional behavior"
+       },
+       {
+        "text": "Exercises professional judgment"
+       },
+       {
+        "text": "Acts in a courteous and sensitive manner with students, families, staff, and community"
+       }
+      ]
+     },
+     {
+      "code": "3.3",
+      "name": "Teacher follows policies, regulations, and procedures specific to role and responsibilities",
+      "definition": "The teacher knows and complies with district and school policies for instruction and extracurriculars.",
+      "lookFors": [
+       {
+        "text": "Possesses thorough knowledge of district and school policies"
+       },
+       {
+        "text": "Complies with all role-specific policies, regulations, and procedures"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 4",
+    "name": "Family Engagement",
+    "indicators": [
+     {
+      "code": "4.1",
+      "name": "Teacher regularly facilitates two-way communication with parents and guardians, using tools responsive to language needs, and incorporates parent insights",
+      "definition": "The teacher creates regular, two-way communication with families and adjusts based on family input.",
+      "lookFors": [
+       {
+        "text": "Develops relationships with parents and guardians to understand students' lives outside school"
+       },
+       {
+        "text": "Solicits and uses information from families about students' learning styles, strengths, and needs"
+       },
+       {
+        "text": "Communicates academic and behavioral concerns to develop collaborative solutions"
+       },
+       {
+        "text": "Uses varied modes of communication responsive to language needs"
+       }
+      ]
+     },
+     {
+      "code": "4.2",
+      "name": "Teacher values, respects, welcomes, and encourages students and families of all diverse cultural backgrounds to become active members of the school",
+      "definition": "The teacher treats families as valuable assets to student learning.",
+      "lookFors": [
+       {
+        "text": "Works effectively with families from diverse home and community situations"
+       },
+       {
+        "text": "Develops cooperative partnerships to promote student learning and well-being"
+       },
+       {
+        "text": "Encourages parents/guardians to come into school as volunteers or experts"
+       }
+      ]
+     },
+     {
+      "code": "4.3",
+      "name": "Teacher informs and connects families and students to opportunities and services according to student needs",
+      "definition": "The teacher connects students and families to district, school, and community resources.",
+      "lookFors": [
+       {
+        "text": "Identifies and uses district/school resources to enhance student learning"
+       },
+       {
+        "text": "Provides information to families about participating in their child's education"
+       },
+       {
+        "text": "Identifies and uses community resources to enhance student learning and career exploration"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 5",
+    "name": "Student Perception",
+    "indicators": [
+     {
+      "code": "5.1",
+      "name": "Students report that the teacher helps them learn",
+      "definition": "Students describe the teacher as someone who supports their self-regulated learning and is responsive to questions.",
+      "lookFors": [
+       {
+        "text": "Teacher is responsive and available to answer questions and provide clarity"
+       },
+       {
+        "text": "Teacher encourages and supports self-regulated learning"
+       },
+       {
+        "text": "Students problem-solve prior to pursuing assistance"
+       }
+      ]
+     },
+     {
+      "code": "5.2",
+      "name": "Students report that the teacher creates a safe and supportive learning environment",
+      "definition": "Students experience the classroom as safe and supportive, and play a role in maintaining it.",
+      "lookFors": [
+       {
+        "text": "Classroom is safe and supportive"
+       },
+       {
+        "text": "Students value each other's contributions"
+       },
+       {
+        "text": "Students are involved in maintaining classroom standards"
+       }
+      ]
+     },
+     {
+      "code": "5.3",
+      "name": "Students report that the teacher cares about them as individuals and their goals or interests",
+      "definition": "Students describe the teacher as someone who respects them and honors their goals and interests.",
+      "lookFors": [
+       {
+        "text": "Teacher respects students and shows concern for their background, interests, and progress"
+       },
+       {
+        "text": "Teacher builds positive interpersonal relationships with students"
+       },
+       {
+        "text": "Teacher communicates \"You can do it\" and effective effort leads to achievement"
+       },
+       {
+        "text": "Teacher assists students in setting learning goals and self-monitoring progress"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nepf-specialized",
+  "name": "NEPF Specialized Programs",
+  "subtitle": "NEPF through the special-education lens (HLP-aligned)",
+  "description": "The NEPF Instructional Practice framework viewed through the High-Leverage Practices (HLPs) for special education. Each indicator carries its aligned HLPs and special-education look-fors distilled from the NDE examples-in-action, so observers can recognize effective practice for students with disabilities.",
+  "accent": "coral",
+  "icon": "shield",
+  "minutes": 12,
+  "isOfficial": true,
+  "source": "Nevada Department of Education · DRAFT: Connecting the NEPF Standards and Indicators to the High-Leverage Practices in Special Education (2019). HLPs from McLeskey et al. (2017), Council for Exceptional Children & CEEDAR Center. Look-fors distilled from the NDE examples-in-action — Draft for Review, 2025-26.",
+  "standards": [
+   {
+    "code": "Standard 1",
+    "name": "New Learning is Connected to Prior Learning and Experience",
+    "indicators": [
+     {
+      "code": "1.1",
+      "name": "Teacher activates all students' initial understandings of new concepts and skills",
+      "definition": "Special-education lens · Aligned HLPs: 9, 11, 12, 15, 16, 19, 21",
+      "lookFors": [
+       {
+        "text": "Prior knowledge is surfaced in multiple modes — verbal, visuals/realia, PECS, or AAC — so non-verbal students can show what they know."
+       },
+       {
+        "text": "A K-W-L chart or differentiated pre-assessment captures each student's starting point."
+       },
+       {
+        "text": "Pre-assessment results are used to design instruction around each student's background and needs."
+       }
+      ]
+     },
+     {
+      "code": "1.2",
+      "name": "Teacher makes connections explicit between previous learning and new concepts and skills for all students",
+      "definition": "Special-education lens · Aligned HLPs: 9, 11, 12, 15, 16, 19, 21",
+      "lookFors": [
+       {
+        "text": "Teacher explicitly links new content to a prior experience (e.g., Student Store, community-based instruction, a familiar routine)."
+       },
+       {
+        "text": "Connections are made in a mode specific to each student (object, picture, words, or AAC)."
+       },
+       {
+        "text": "Individualized picture/word supports bridge known experiences to the new skill."
+       }
+      ]
+     },
+     {
+      "code": "1.3",
+      "name": "Teacher makes clear the purpose and relevance of new learning for all students",
+      "definition": "Special-education lens · Aligned HLPs: 9, 11, 12, 15, 16, 19, 21",
+      "lookFors": [
+       {
+        "text": "Purpose is made concrete with pictures or realia and tied to students' lives (community, jobs, money)."
+       },
+       {
+        "text": "Relevance is connected to functional or community-based goals (e.g., job site, store)."
+       },
+       {
+        "text": "Students show what they have learned using words, realia, pictures, or AAC."
+       }
+      ]
+     },
+     {
+      "code": "1.4",
+      "name": "Teacher provides all students opportunities to build on or challenge initial understandings",
+      "definition": "Special-education lens · Aligned HLPs: 9, 11, 12, 15, 16, 19, 21",
+      "lookFors": [
+       {
+        "text": "Teacher honors a student's idea, then guides toward a more accurate understanding."
+       },
+       {
+        "text": "Assistive/augmentative technology lets every student respond and extend thinking."
+       },
+       {
+        "text": "Leveled digital platforms give multiple exposures and ways to demonstrate mastery."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 2",
+    "name": "Learning Tasks Have High Cognitive Demand for Diverse Learners",
+    "indicators": [
+     {
+      "code": "2.1",
+      "name": "Tasks purposefully employ all students' cognitive abilities and skills",
+      "definition": "Special-education lens · Aligned HLPs: 5, 9, 12, 13, 15, 16, 18, 19, 20",
+      "lookFors": [
+       {
+        "text": "Small groups are formed by similar abilities; tasks are chosen to match those abilities."
+       },
+       {
+        "text": "A single concept is represented at multiple levels (write, manipulate, identify, match, errorless choice)."
+       },
+       {
+        "text": "Modified or grade-level content keeps every student in cognitively demanding work."
+       }
+      ]
+     },
+     {
+      "code": "2.2",
+      "name": "Tasks place appropriate demands on each student",
+      "definition": "Special-education lens · Aligned HLPs: 5, 9, 12, 13, 15, 16, 18, 19, 20, 21",
+      "lookFors": [
+       {
+        "text": "Discrete-trial or leveled prompts match each student's response level."
+       },
+       {
+        "text": "Least-intrusive prompting (proximity, gesture, verbal) is used to place the right demand."
+       },
+       {
+        "text": "Tasks are differentiated by IEP goals, adaptations, and modifications."
+       }
+      ]
+     },
+     {
+      "code": "2.3",
+      "name": "Tasks progressively develop all students' cognitive abilities and skills",
+      "definition": "Special-education lens · Aligned HLPs: 5, 9, 12, 13, 15, 16, 18, 19, 20, 21",
+      "lookFors": [
+       {
+        "text": "Tasks build incrementally (e.g., picture exchange to sentence strip to AAC device)."
+       },
+       {
+        "text": "Stations/groups target individualized goals that increase in difficulty over time."
+       },
+       {
+        "text": "Instruction is adjusted from progress-monitoring data (CBM, Core Phonics, etc.)."
+       }
+      ]
+     },
+     {
+      "code": "2.4",
+      "name": "Teacher operates with a deep belief that all children can achieve regardless of race, perceived ability, and socio-economic status",
+      "definition": "Special-education lens · Aligned HLPs: 7, 9, 12, 15, 16, 19",
+      "lookFors": [
+       {
+        "text": "Lesson is pre-planned with scaffolds and accommodations evident in the design."
+       },
+       {
+        "text": "Whole-group and individual goals are set based on each student's needs."
+       },
+       {
+        "text": "Supports and differentiation challenge every student to be successful."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 3",
+    "name": "Students Engage in Meaning-Making through Discourse and Other Strategies",
+    "indicators": [
+     {
+      "code": "3.1",
+      "name": "Teacher provides opportunities for extended, productive discourse between the teacher and student(s) and among students",
+      "definition": "Special-education lens · Aligned HLPs: 8, 9, 17, 18, 19, 20, 22",
+      "lookFors": [
+       {
+        "text": "Every student can participate in discourse via PECS, sentence frames, response choices, or AAC."
+       },
+       {
+        "text": "Teacher prepares questions and supports in advance so all are included."
+       },
+       {
+        "text": "Gradual-release modeling (I do / we do / you do) establishes productive discourse."
+       }
+      ]
+     },
+     {
+      "code": "3.2",
+      "name": "Teacher provides opportunities for all students to create and interpret multiple representations",
+      "definition": "Special-education lens · Aligned HLPs: 9, 13, 18, 19, 20",
+      "lookFors": [
+       {
+        "text": "Centers and manipulatives let students show learning through hands-on work, drawing, writing, or signing."
+       },
+       {
+        "text": "A range of manipulatives (tiles, blocks, MathRack, assistive tech) is available during independent work."
+       },
+       {
+        "text": "Students may respond verbally, point, match, write, draw, or use an AAC device."
+       }
+      ]
+     },
+     {
+      "code": "3.3",
+      "name": "Teacher assists all students to use existing knowledge and prior experience to make connections and recognize relationships",
+      "definition": "Special-education lens · Aligned HLPs: 9, 18, 19, 20, 21, 22",
+      "lookFors": [
+       {
+        "text": "Teacher connects new learning to popular culture or lived experience."
+       },
+       {
+        "text": "Token boards and management systems connect appropriate behavior to learning routines."
+       },
+       {
+        "text": "Prompts help students recognize relationships between prior and new content."
+       }
+      ]
+     },
+     {
+      "code": "3.4",
+      "name": "Teacher structures the classroom environment to enable collaboration, participation, and a positive affective experience for all students",
+      "definition": "Special-education lens · Aligned HLPs: 7, 8, 9, 17, 18, 19",
+      "lookFors": [
+       {
+        "text": "Flexible grouping with assigned roles supports collaboration (e.g., graph maker, thought leader)."
+       },
+       {
+        "text": "Co-teaching and curricular adaptations let students respond in varied ways."
+       },
+       {
+        "text": "A cool-down or calm area keeps students participating positively."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 4",
+    "name": "Students Engage in Metacognitive Activity to Increase Understanding of and Responsibility for Their Own Learning",
+    "indicators": [
+     {
+      "code": "4.1",
+      "name": "Teacher and all students understand what students are learning, why they are learning it, and how they will know if they have learned it",
+      "definition": "Special-education lens · Aligned HLPs: 9, 14, 19, 22",
+      "lookFors": [
+       {
+        "text": "Objective is posted in student-friendly terms with picture supports; teacher revisits it."
+       },
+       {
+        "text": "The theme/objective is reinforced across centers and throughout the day."
+       },
+       {
+        "text": "Students state what and why they are learning — verbally, with AAC, pictures, or drawings."
+       }
+      ]
+     },
+     {
+      "code": "4.2",
+      "name": "Teacher structures opportunities for self-monitored learning for all students",
+      "definition": "Special-education lens · Aligned HLPs: 9, 14, 19",
+      "lookFors": [
+       {
+        "text": "Picture or pattern prompts let students self-check and self-correct during tasks."
+       },
+       {
+        "text": "Token boards are student-managed; students place their own earned tokens."
+       },
+       {
+        "text": "Students keep a folder or chart to self-manage progress and set learning goals."
+       }
+      ]
+     },
+     {
+      "code": "4.3",
+      "name": "Teacher supports all students to take actions based on the students' own self-monitoring processes",
+      "definition": "Special-education lens · Aligned HLPs: 9, 14, 19, 22",
+      "lookFors": [
+       {
+        "text": "Students self-direct through centers (selection board, name cards, moving to the next center)."
+       },
+       {
+        "text": "Individualized self-monitoring systems (token boards, charts, apps) drive student choices."
+       },
+       {
+        "text": "Checklists let students analyze their own behavior and select earned reinforcement."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Standard 5",
+    "name": "Assessment is Integrated into Instruction",
+    "indicators": [
+     {
+      "code": "5.1",
+      "name": "Teacher plans on-going learning opportunities based on evidence of all students' current learning status",
+      "definition": "Special-education lens · Aligned HLPs: 4, 6, 9, 10, 11, 12, 19",
+      "lookFors": [
+       {
+        "text": "IEP present levels, goals, and progress data are used to design instruction."
+       },
+       {
+        "text": "Quick checks for understanding are documented on progress/data forms for easy access."
+       },
+       {
+        "text": "Data (MAP, CBM, AIMSweb) informs flexible, IEP-aligned grouping."
+       }
+      ]
+     },
+     {
+      "code": "5.2",
+      "name": "Teacher aligns assessment opportunities with learning goals and performance criteria",
+      "definition": "Special-education lens · Aligned HLPs: 4, 5, 6, 9, 10, 11, 12, 15, 19",
+      "lookFors": [
+       {
+        "text": "Assessment is embedded in daily activities tied to each student's IEP goals."
+       },
+       {
+        "text": "Clipboards or narratives at centers capture goal-aligned evidence in the moment."
+       },
+       {
+        "text": "Pre/post assessments are built from the unwrapped grade-level standard."
+       }
+      ]
+     },
+     {
+      "code": "5.3",
+      "name": "Teacher structures opportunities to generate evidence of learning during the lesson of all students",
+      "definition": "Special-education lens · Aligned HLPs: 4, 5, 6, 9, 10, 11, 12, 19",
+      "lookFors": [
+       {
+        "text": "Center materials align to goals; teacher photographs or documents current mastery."
+       },
+       {
+        "text": "Multiple response modes (point, say, write, demonstrate) let every student show learning."
+       },
+       {
+        "text": "Teacher targets and assesses foundational skills (e.g., attending) during whole group."
+       }
+      ]
+     },
+     {
+      "code": "5.4",
+      "name": "Teacher adapts actions based on evidence generated in the lesson for all students",
+      "definition": "Special-education lens · Aligned HLPs: 4, 6, 9, 10, 11, 12, 13, 15, 19, 22",
+      "lookFors": [
+       {
+        "text": "Teacher adjusts the environment or materials based on what is observed (e.g., spacing/shape mats)."
+       },
+       {
+        "text": "Lessons are rewritten after pre-assessment to fit the students in the room."
+       },
+       {
+        "text": "On signs of escalation, teacher adapts task and pacing with known successful strategies."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "danielson",
+  "name": "Danielson",
+  "subtitle": "WCSD Teacher Evaluation Rubric · Framework for Teaching",
+  "description": "WCSD's official teacher evaluation rubric. All four domains included so the framework matches what most schools still use. Domains 2 and 3 are observed in a visit; Domains 1 and 4 surface here as artifact evidence for evaluation rollups.",
+  "accent": "plum",
+  "icon": "book",
+  "minutes": 14,
+  "isOfficial": true,
+  "source": "Washoe County School District · Teacher Performance Standards (2011, rev. March 2022) · Adapted from the Framework for Teaching by Charlotte Danielson (2007, 2013).",
+  "standards": [
+   {
+    "code": "Domain 1",
+    "name": "Planning and Preparation",
+    "indicators": [
+     {
+      "code": "1a",
+      "name": "Demonstrating Knowledge of Content and Pedagogy",
+      "definition": "Teacher displays knowledge of content, prerequisite relationships, and content-specific pedagogy.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Lesson plan shows accurate, current content knowledge"
+       },
+       {
+        "text": "Plan names how content connects to what students have learned and will learn"
+       },
+       {
+        "text": "Plan uses content-specific instructional moves (e.g., bar models in math, close reading in ELA)"
+       },
+       {
+        "text": "Plan anticipates predictable student misconceptions"
+       }
+      ]
+     },
+     {
+      "code": "1b",
+      "name": "Demonstrating Knowledge of Students",
+      "definition": "Teacher draws on knowledge of students' backgrounds, cultures, skills, interests, and language needs.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Plan references specific student data (skills, language, IEP, MTSS)"
+       },
+       {
+        "text": "Plan names supports for multilingual learners and students with IEPs"
+       },
+       {
+        "text": "Plan reflects cultural and community context of the class"
+       },
+       {
+        "text": "Plan accounts for student interests when designing tasks"
+       }
+      ]
+     },
+     {
+      "code": "1c",
+      "name": "Setting Instructional Outcomes",
+      "definition": "Outcomes are clear, written as student learning, suitable for the students, and represent significant learning.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Outcomes are written as student learning, not teacher activity"
+       },
+       {
+        "text": "Outcomes align to grade-level standards"
+       },
+       {
+        "text": "Outcomes are measurable / assessable"
+       },
+       {
+        "text": "Outcomes reflect a balance of skill, conceptual understanding, and reasoning"
+       }
+      ]
+     },
+     {
+      "code": "1d",
+      "name": "Demonstrating Knowledge of Resources",
+      "definition": "Teacher is aware of school, district, and external resources for instruction and student support.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Plan uses district-adopted curriculum materials"
+       },
+       {
+        "text": "Plan integrates relevant technology, manipulatives, or texts"
+       },
+       {
+        "text": "Plan identifies supports for students who need additional resources"
+       }
+      ]
+     },
+     {
+      "code": "1e",
+      "name": "Designing Coherent Instruction",
+      "definition": "Learning activities, materials, groupings, and structure are aligned with outcomes and represent a coherent sequence.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Activities directly produce evidence of the stated outcomes"
+       },
+       {
+        "text": "Materials and resources are aligned to the outcomes"
+       },
+       {
+        "text": "Grouping decisions are intentional and named in the plan"
+       },
+       {
+        "text": "Lesson has an opening, body, and closing — a clear arc"
+       }
+      ]
+     },
+     {
+      "code": "1f",
+      "name": "Designing Student Assessments",
+      "definition": "Assessment is aligned to outcomes, criteria are clear, and the plan includes how results will inform instruction.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Formative checks are built into the lesson plan"
+       },
+       {
+        "text": "Summative assessment directly measures the stated outcomes"
+       },
+       {
+        "text": "Success criteria are written and student-facing"
+       },
+       {
+        "text": "Plan names how results will adjust next-day instruction"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Domain 2",
+    "name": "Classroom Environment",
+    "indicators": [
+     {
+      "code": "2a",
+      "name": "Creating an Environment of Respect and Rapport",
+      "definition": "Teacher-student interactions are friendly, demonstrate caring and respect appropriate to age and culture; student-student interactions are polite and respectful.",
+      "lookFors": [
+       {
+        "text": "Teacher uses respectful talk, names, and positive nonverbal cues"
+       },
+       {
+        "text": "Students treat each other with respect"
+       },
+       {
+        "text": "Teacher responds to disrespectful behavior appropriately and consistently"
+       },
+       {
+        "text": "Teacher shows knowledge of students' lives beyond school"
+       }
+      ]
+     },
+     {
+      "code": "2b",
+      "name": "Establishing a Culture for Learning",
+      "definition": "Teacher conveys genuine enthusiasm for the content and high academic and behavioral expectations for all students; students demonstrate pride in their work.",
+      "lookFors": [
+       {
+        "text": "Teacher conveys importance and value of the content"
+       },
+       {
+        "text": "Teacher conveys high expectations and rigor"
+       },
+       {
+        "text": "Students take pride in their work and persist on challenging tasks"
+       }
+      ]
+     },
+     {
+      "code": "2c",
+      "name": "Managing Classroom Procedures",
+      "definition": "Procedures and routines for group work, transitions, materials, and non-instructional duties function smoothly with little loss of instructional time.",
+      "lookFors": [
+       {
+        "text": "Transitions between large and small group activities are smooth"
+       },
+       {
+        "text": "Routines for materials are efficient"
+       },
+       {
+        "text": "Students know what to do and play a role in routines"
+       }
+      ]
+     },
+     {
+      "code": "2d",
+      "name": "Managing Student Behavior",
+      "definition": "Standards of conduct are clear and followed; teacher monitors behavior alertly and responds appropriately and respectfully.",
+      "lookFors": [
+       {
+        "text": "Standards of conduct are posted or referenced"
+       },
+       {
+        "text": "Teacher monitors student behavior at all times"
+       },
+       {
+        "text": "Teacher response to misbehavior is appropriate and respects student dignity"
+       },
+       {
+        "text": "Teacher acknowledges good behavior"
+       }
+      ]
+     },
+     {
+      "code": "2e",
+      "name": "Organizing Physical Space",
+      "definition": "The classroom is safe, accessible, arranged to support the instructional goals, and uses available technology appropriately.",
+      "lookFors": [
+       {
+        "text": "Classroom is safe and all students can see and hear"
+       },
+       {
+        "text": "Furniture arrangement supports the instructional goals"
+       },
+       {
+        "text": "Teacher makes appropriate use of available technology"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Domain 3",
+    "name": "Instruction",
+    "indicators": [
+     {
+      "code": "3a",
+      "name": "Communicating with Students",
+      "definition": "The purpose of the lesson is clear, directions and content explanations are appropriate, and language is correct and suited to students.",
+      "lookFors": [
+       {
+        "text": "Purpose of the lesson is stated clearly"
+       },
+       {
+        "text": "Directions and procedures are clear and complete"
+       },
+       {
+        "text": "Content explanations are accurate and invite student participation"
+       },
+       {
+        "text": "Vocabulary and usage are correct and age-appropriate"
+       }
+      ]
+     },
+     {
+      "code": "3b",
+      "name": "Using Questioning and Discussion Techniques",
+      "definition": "Questions are high quality, promote thoughtful responses, and adequate wait time is provided; teacher creates opportunities for sustained discussion.",
+      "lookFors": [
+       {
+        "text": "Open-ended questions invite thinking and multiple responses"
+       },
+       {
+        "text": "Teacher uses effective wait time (at least 3 seconds)"
+       },
+       {
+        "text": "Teacher creates opportunities for sustained discussion among students"
+       },
+       {
+        "text": "Number of students actively participating in discussion"
+       }
+      ]
+     },
+     {
+      "code": "3c",
+      "name": "Engaging Students in Learning",
+      "definition": "Activities, groupings, materials, and pacing engage students cognitively in relevant, rigorous learning.",
+      "lookFors": [
+       {
+        "text": "Activities require higher-order thinking"
+       },
+       {
+        "text": "Students have some choice in how they complete tasks"
+       },
+       {
+        "text": "Materials and resources require intellectual engagement"
+       },
+       {
+        "text": "Pacing allows students to be intellectually engaged with time for closure"
+       },
+       {
+        "text": "Estimated student talk minutes / total observation minutes"
+       }
+      ]
+     },
+     {
+      "code": "3d",
+      "name": "Using Assessment in Instruction",
+      "definition": "Teacher makes assessment criteria known, monitors student learning, provides specific feedback, and engages students in self-assessment.",
+      "lookFors": [
+       {
+        "text": "Students know the assessment criteria"
+       },
+       {
+        "text": "Teacher monitors student understanding during the lesson"
+       },
+       {
+        "text": "Feedback is specific and timely"
+       },
+       {
+        "text": "Students engage in self- or peer-assessment"
+       }
+      ]
+     },
+     {
+      "code": "3e",
+      "name": "Demonstrating Flexibility and Responsiveness",
+      "definition": "Teacher adjusts the lesson based on student needs, responds to student questions and interests, and persists in seeking effective approaches for all students.",
+      "lookFors": [
+       {
+        "text": "Teacher adjusts the lesson in response to student needs"
+       },
+       {
+        "text": "Teacher incorporates student questions, interests, or feedback"
+       },
+       {
+        "text": "Teacher persists in seeking approaches for struggling or advanced students"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "Domain 4",
+    "name": "Professional Responsibilities",
+    "indicators": [
+     {
+      "code": "4a",
+      "name": "Reflecting on Teaching",
+      "definition": "Teacher accurately assesses the effectiveness of a lesson and identifies specific ways to improve.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Reflection identifies what went well AND what did not"
+       },
+       {
+        "text": "Reflection cites specific student evidence"
+       },
+       {
+        "text": "Reflection names a specific change for next time"
+       }
+      ]
+     },
+     {
+      "code": "4b",
+      "name": "Maintaining Accurate Records",
+      "definition": "Teacher's records of student progress and class activity are accurate and current.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Gradebook is current and accurate"
+       },
+       {
+        "text": "Records of student progress link to standards"
+       },
+       {
+        "text": "Non-instructional records (attendance, contact log) are complete"
+       }
+      ]
+     },
+     {
+      "code": "4c",
+      "name": "Communicating with Families",
+      "definition": "Teacher communicates with families about the instructional program, individual student progress, and engages them as partners.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Teacher sends regular communication about the instructional program"
+       },
+       {
+        "text": "Communication about individual students is timely and culturally responsive"
+       },
+       {
+        "text": "Communication is available in home languages of the classroom"
+       },
+       {
+        "text": "Family input is solicited and used to inform instruction"
+       }
+      ]
+     },
+     {
+      "code": "4d",
+      "name": "Participating in a Professional Community",
+      "definition": "Teacher contributes to the school's professional culture — PLCs, projects, peer collaboration.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Active participation in PLCs (PLC notes, agendas)"
+       },
+       {
+        "text": "Contribution to grade-level or department work"
+       },
+       {
+        "text": "Collaboration on adopted curriculum implementation (e.g., Reveal Math)"
+       }
+      ]
+     },
+     {
+      "code": "4e",
+      "name": "Growing and Developing Professionally",
+      "definition": "Teacher engages in professional learning, applies new learning, and seeks feedback on practice.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Participation in professional learning beyond the required minimum"
+       },
+       {
+        "text": "Evidence that new learning has changed instructional practice"
+       },
+       {
+        "text": "Teacher seeks and acts on feedback from peers or coaches"
+       }
+      ]
+     },
+     {
+      "code": "4f",
+      "name": "Showing Professionalism",
+      "definition": "Teacher demonstrates integrity, ethical conduct, service to students, advocacy, and decision-making in the best interests of students.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Teacher advocates for students, especially those most underserved"
+       },
+       {
+        "text": "Decision-making prioritizes student well-being and learning"
+       },
+       {
+        "text": "Teacher follows district policies and reporting requirements"
+       },
+       {
+        "text": "Teacher engages in school governance and decision-making appropriately"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "spec-programs-byprogram",
+  "name": "Specialized Programs",
+  "subtitle": "Program-specific walkthrough packet · CLS / STRAT / SIP / Social Resource",
+  "description": "Program-specific walkthrough look-fors for WCSD's specialized special-education programs, organized by program and by Danielson Domain 2 (Classroom Environment) and Domain 3 (Instruction). No scoring - look-fors only.",
+  "accent": "teal",
+  "icon": "users",
+  "minutes": 10,
+  "isOfficial": false,
+  "source": "WCSD Program-Specific Specialized Programs Walkthrough Packet (CLS, STRAT, SIP, Social Resource), mapped to Danielson Domains 2 and 3.",
+  "standards": [
+   {
+    "code": "CLS",
+    "name": "CLS (Comprehensive Life Skills)",
+    "indicators": [
+     {
+      "code": "CLS.2",
+      "name": "Classroom Environment (Domain 2)",
+      "definition": "The CLS classroom is structured for safety, predictability, and independence in daily living.",
+      "lookFors": [
+       {
+        "text": "Classroom supports promote independence in daily routines"
+       },
+       {
+        "text": "Environment structured for safety, predictability, and accessibility"
+       },
+       {
+        "text": "Visuals and communication tools used consistently"
+       },
+       {
+        "text": "Staff provide respectful, encouraging interactions"
+       },
+       {
+        "text": "Functional routines and transitions clearly established"
+       }
+      ]
+     },
+     {
+      "code": "CLS.3",
+      "name": "Instruction (Domain 3)",
+      "definition": "CLS instruction connects functional academics, communication, and life and vocational skills to IEP goals.",
+      "lookFors": [
+       {
+        "text": "Instruction linked to functional academics and IEP goals"
+       },
+       {
+        "text": "Communication and participation supported for all students"
+       },
+       {
+        "text": "Activities foster life, social, and vocational skills"
+       },
+       {
+        "text": "Real-world applications (community, safety, work tasks) observed"
+       },
+       {
+        "text": "Students actively engaged at their instructional level"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "STRAT",
+    "name": "STRAT (Strategies)",
+    "indicators": [
+     {
+      "code": "STRAT.2",
+      "name": "Classroom Environment (Domain 2)",
+      "definition": "The STRAT classroom is visually structured and sensory-aware to support self-regulation and predictability.",
+      "lookFors": [
+       {
+        "text": "Classroom visually structured with clear routines and expectations"
+       },
+       {
+        "text": "Sensory supports and calm spaces available to promote regulation"
+       },
+       {
+        "text": "Visual schedules and token systems visible and in use"
+       },
+       {
+        "text": "Predictable transitions and structured work systems implemented"
+       },
+       {
+        "text": "Staff interactions demonstrate calm, consistent communication"
+       }
+      ]
+     },
+     {
+      "code": "STRAT.3",
+      "name": "Instruction (Domain 3)",
+      "definition": "STRAT instruction uses functional communication and individualized, proactive behavioral supports.",
+      "lookFors": [
+       {
+        "text": "Instruction incorporates functional communication strategies"
+       },
+       {
+        "text": "Individualized supports (visuals, modeling, prompting) evident"
+       },
+       {
+        "text": "Academic, social, and life skills integrated into instruction"
+       },
+       {
+        "text": "Behavioral supports applied proactively during instruction"
+       },
+       {
+        "text": "Students engaged in structured, meaningful tasks"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "SIP",
+    "name": "SIP (Social Intervention Program)",
+    "indicators": [
+     {
+      "code": "SIP.2",
+      "name": "Classroom Environment (Domain 2)",
+      "definition": "The SIP classroom is structured to support emotional and behavioral regulation through clear systems.",
+      "lookFors": [
+       {
+        "text": "Classroom structure supports emotional and behavioral regulation"
+       },
+       {
+        "text": "Behavior expectations and reinforcement system clearly established"
+       },
+       {
+        "text": "Positive staff-student relationships fostered through SEL practices"
+       },
+       {
+        "text": "Point sheets or token economy systems visibly used"
+       },
+       {
+        "text": "Predictable, calm environment promotes self-regulation"
+       }
+      ]
+     },
+     {
+      "code": "SIP.3",
+      "name": "Instruction (Domain 3)",
+      "definition": "SIP instruction explicitly teaches SEL and executive functioning while differentiating academics.",
+      "lookFors": [
+       {
+        "text": "Explicit SEL or executive functioning instruction observed"
+       },
+       {
+        "text": "Academic tasks differentiated with behavior supports integrated"
+       },
+       {
+        "text": "Student participation reinforced immediately and positively"
+       },
+       {
+        "text": "Instruction promotes skill generalization and inclusion readiness"
+       },
+       {
+        "text": "Students engaged in reflection or self-monitoring activities"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "SR",
+    "name": "Social Resource",
+    "indicators": [
+     {
+      "code": "SR.2",
+      "name": "Classroom Environment (Domain 2)",
+      "definition": "The Social Resource classroom is structured to support social communication and interaction.",
+      "lookFors": [
+       {
+        "text": "Environment structured to support social communication and interaction"
+       },
+       {
+        "text": "Visual supports and social prompts accessible to students"
+       },
+       {
+        "text": "Flexible grouping allows inclusion and individualized supports"
+       },
+       {
+        "text": "Immediate reinforcement for expected behaviors observed"
+       },
+       {
+        "text": "Staff model and prompt positive social engagement"
+       }
+      ]
+     },
+     {
+      "code": "SR.3",
+      "name": "Instruction (Domain 3)",
+      "definition": "Social Resource instruction explicitly targets social communication and pragmatic language with immediate reinforcement.",
+      "lookFors": [
+       {
+        "text": "Instruction explicitly targets social communication and pragmatic language"
+       },
+       {
+        "text": "Students engaged in social problem-solving or perspective-taking activities"
+       },
+       {
+        "text": "Use of modeling, role-play, and guided practice observed"
+       },
+       {
+        "text": "Instruction incorporates social thinking curriculum elements"
+       },
+       {
+        "text": "Reinforcement strategies implemented consistently and immediately"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reveal-math",
+  "name": "Reveal Math",
+  "subtitle": "NEPF-aligned crosswalk · Revision 2",
+  "description": "District-adopted K-5 math curriculum observed through the NEPF lens. Look-fors are tagged with the lesson phase where they typically apply — Launch, Explore & Develop, Practice & Reflect, Daily Assessment, Differentiate.",
+  "accent": "sage",
+  "icon": "grid",
+  "minutes": 10,
+  "isOfficial": true,
+  "source": "Crosswalk: NEPF IP/PR Standards (NDE May 2022) × Reveal Math Walkthrough and Observation Checklist (McGraw Hill / WCSD). Revision 2 (decision rules + phase tags; PR 1.2 marked artifact-evidence) — Draft for Review, 2025-26.",
+  "standards": [
+   {
+    "code": "NEPF Standard 1",
+    "name": "New Learning is Connected to Prior Learning",
+    "indicators": [
+     {
+      "code": "IP 1.1",
+      "name": "Teacher activates all students' initial understandings of new concepts and skills.",
+      "definition": "Reveal's Launch and Number Routines exist to surface prior thinking and misconceptions.",
+      "lookFors": [
+       {
+        "text": "A Number Routine, Notice & Wonder, or curriculum-designed opener is the warm-up.",
+        "phase": "Launch",
+        "rule": "Observer can name the Reveal-specific opener in use — not a generic worksheet or unrelated review."
+       },
+       {
+        "text": "Teacher poses an open question and takes multiple student responses before formalizing an approach.",
+        "phase": "Launch",
+        "rule": "Observer hears at least two distinct student responses to one question before the teacher names a 'right' approach."
+       },
+       {
+        "text": "Student ideas are recorded publicly during the opener.",
+        "phase": "Launch",
+        "rule": "Observer sees student ideas on a chart, whiteboard, or document camera in student or teacher handwriting."
+       },
+       {
+        "text": "Students share initial strategies before the teacher demonstrates.",
+        "phase": "Launch",
+        "rule": "Observer hears students explain their thinking before the teacher shows a procedure."
+       },
+       {
+        "text": "Misconceptions surfaced earlier are revisited later in the lesson.",
+        "phase": "Any",
+        "rule": "Observer hears the teacher return to a student idea or misconception named earlier in the visit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 2",
+    "name": "Learning Tasks Have High Cognitive Demand",
+    "indicators": [
+     {
+      "code": "IP 2.1",
+      "name": "Tasks purposefully employ all students' cognitive abilities and skills.",
+      "definition": "Reveal tasks are designed for cognitive demand — fidelity preserves that demand.",
+      "lookFors": [
+       {
+        "text": "Students work the Reveal task themselves before the teacher demonstrates a procedure.",
+        "phase": "Explore & Develop",
+        "rule": "Observer sees students attempting the task before being shown how — investigation precedes demonstration."
+       },
+       {
+        "text": "When students get stuck, the teacher prompts or asks a question rather than supplying the answer.",
+        "phase": "Explore & Develop",
+        "rule": "Observer hears the teacher's first response to a stuck student be a question, a hint, or 'try X' — not the answer."
+       },
+       {
+        "text": "Students use precise mathematical vocabulary in their work or talk.",
+        "phase": "Explore & Develop",
+        "rule": "Observer hears at least two students use a content-specific math term (e.g., 'denominator,' 'array,' 'equation') in context."
+       },
+       {
+        "text": "Students engage in a Standard for Mathematical Practice — reasoning, modeling, argument, or precision.",
+        "phase": "Any",
+        "rule": "Observer can name the specific practice and point to student behavior or work that shows it."
+       },
+       {
+        "text": "The real-world context of the Reveal task is preserved in the student work.",
+        "phase": "Explore & Develop",
+        "rule": "Student work shows the context (e.g., units, story setup, real referent) — not just stripped numbers."
+       },
+       {
+        "text": "The task requires reasoning or problem-solving, not only computing a procedure.",
+        "phase": "Any",
+        "rule": "Observer can describe what students must decide, choose, or justify — not only what they must calculate."
+       }
+      ]
+     },
+     {
+      "code": "IP 2.3",
+      "name": "Tasks progressively develop all students' cognitive abilities and skills.",
+      "definition": "Reveal lesson architecture — Launch, Explore & Develop, Practice & Reflect, Assess, Differentiate — is the progression.",
+      "lookFors": [
+       {
+        "text": "The Reveal lesson phase visible during the walkthrough matches the day's lesson plan.",
+        "phase": "Any",
+        "rule": "Observer can identify which Reveal phase is happening; it aligns with where the teacher is in the curriculum sequence."
+       },
+       {
+        "text": "Materials in use are from Reveal — not pulled from outside the curriculum for the core lesson.",
+        "phase": "Any",
+        "rule": "Student handouts, slides, manipulatives, and prompts in use are Reveal materials or directly aligned to the day's Reveal lesson."
+       },
+       {
+        "text": "Teacher references the unit's larger goal or the math 'story' connecting today to prior days.",
+        "phase": "Any",
+        "rule": "Observer hears the teacher say where this lesson sits in the unit, or how today builds on what came before."
+       },
+       {
+        "text": "Practice tasks come from the Reveal lesson, not random spiral review from outside.",
+        "phase": "Practice & Reflect",
+        "rule": "Practice problems trace to today's Reveal lesson or its named practice set."
+       },
+       {
+        "text": "Anchor charts, vocabulary, or routines posted in the room match the current Reveal unit.",
+        "phase": "Any",
+        "rule": "Observer can identify at least one posted artifact (anchor chart, word wall, routine prompt) tied to the current unit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 3",
+    "name": "Inclusive, Active Participation in Learning",
+    "indicators": [
+     {
+      "code": "IP 3.1",
+      "name": "Teacher provides opportunities for extended, productive discourse between teacher and students and among students.",
+      "definition": "Math discourse is a central pillar of Reveal Math.",
+      "lookFors": [
+       {
+        "text": "Students explain their thinking aloud — to a partner, group, or the class.",
+        "phase": "Any",
+        "rule": "Observer hears at least three students give explanations of their reasoning, not just answers."
+       },
+       {
+        "text": "Teacher asks 'Why?' or 'How do you know?' or 'Can someone build on that?'",
+        "phase": "Any",
+        "rule": "Observer hears these specific question types — not only yes/no or recall questions."
+       },
+       {
+        "text": "Equity-of-voice tool is used (random selection, equity sticks, popsicle sticks, structured turn-taking).",
+        "phase": "Any",
+        "rule": "Observer sees a tool or routine that distributes participation beyond hand-raisers."
+       },
+       {
+        "text": "Teacher gives at least 3 seconds of wait time after asking a question.",
+        "phase": "Any",
+        "rule": "Observer can count to three (or longer) between the question and the teacher accepting/calling on a response."
+       },
+       {
+        "text": "Students respond to each other, not only to the teacher.",
+        "phase": "Any",
+        "rule": "Observer hears at least one student respond directly to another student's statement (agree, disagree, add on)."
+       },
+       {
+        "text": "Sentence stems or math-talk moves are posted and used.",
+        "phase": "Any",
+        "rule": "Stems are visible AND observer hears at least one student use one ('I agree because...', 'I want to add on...')."
+       }
+      ]
+     },
+     {
+      "code": "IP 3.2",
+      "name": "Teacher provides opportunities for all students to create and interpret multiple representations.",
+      "definition": "Reveal builds concrete to representational to abstract — multiple representations are required.",
+      "lookFors": [
+       {
+        "text": "Reveal manipulatives, virtual tools, or curriculum-provided models are in student use.",
+        "phase": "Explore & Develop",
+        "rule": "Observer sees students physically using base-ten blocks, fraction tiles, virtual tools, or other Reveal-aligned manipulatives."
+       },
+       {
+        "text": "Students represent their thinking in more than one form.",
+        "phase": "Explore & Develop",
+        "rule": "Student work or talk shows at least two of: drawing, equation, words, table, model, gesture — for the same problem."
+       },
+       {
+        "text": "A visual math model (bar model, number line, array, ten-frame) is present in instruction or student work.",
+        "phase": "Any",
+        "rule": "Observer can point to at least one named model in the lesson materials or in student work."
+       },
+       {
+        "text": "Teacher prompts students to translate between representations.",
+        "phase": "Any",
+        "rule": "Observer hears the teacher ask something like 'Show that with a model' or 'How could you write that as an equation?'"
+       },
+       {
+        "text": "Student work across the class shows more than one strategy.",
+        "phase": "Practice & Reflect",
+        "rule": "Looking at student work in the room, the observer sees at least two distinct strategies for the same task."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 5",
+    "name": "Assessment Integrated into Instruction",
+    "indicators": [
+     {
+      "code": "IP 5.3",
+      "name": "Teacher structures opportunities to generate evidence of learning during the lesson of all students.",
+      "definition": "Reveal's Exit Ticket and On My Own are the designated daily evidence points.",
+      "lookFors": [
+       {
+        "text": "Exit Ticket or On My Own from the Reveal lesson is administered.",
+        "phase": "Daily Assessment",
+        "rule": "Observer sees the Reveal Exit Ticket or On My Own task in use — not a substitute or skipped."
+       },
+       {
+        "text": "Teacher circulates and gathers evidence during student work time.",
+        "phase": "Any",
+        "rule": "Observer sees the teacher visit at least three students or groups during work time, looking at work or listening."
+       },
+       {
+        "text": "A quick check is used during instruction (thumbs, whiteboards, structured talk, polling).",
+        "phase": "Any",
+        "rule": "Observer sees at least one whole-class check beyond calling on individuals."
+       },
+       {
+        "text": "Teacher records observations during the lesson.",
+        "phase": "Any",
+        "rule": "Observer sees the teacher noting student work on a clipboard, tablet, sticky note, or seating chart."
+       },
+       {
+        "text": "Reveal assessment items are used as designed, not replaced with simpler checks.",
+        "phase": "Daily Assessment",
+        "rule": "Items in use match the Reveal Exit Ticket or On My Own in both content and rigor."
+       }
+      ]
+     },
+     {
+      "code": "IP 5.4",
+      "name": "Teacher adapts actions based on evidence generated in the lesson for all students.",
+      "definition": "Reveal's Differentiate step requires using assessment data to plan next-day groupings.",
+      "lookFors": [
+       {
+        "text": "Differentiated tasks from Reveal — intervention, extension, on-level — are in use.",
+        "phase": "Differentiate",
+        "rule": "Observer sees students working on different Reveal-aligned tasks based on data, not the same task."
+       },
+       {
+        "text": "Small-group instruction or conference is happening during work time.",
+        "phase": "Differentiate",
+        "rule": "Observer sees the teacher with a small group or individual student doing targeted instruction, not just monitoring."
+       },
+       {
+        "text": "Feedback to students names the math specifically.",
+        "phase": "Any",
+        "rule": "Observer hears the teacher's feedback include a math term, a step, or a strategy — not only 'good job.'"
+       },
+       {
+        "text": "Teacher pace adjusts when most students show confusion.",
+        "phase": "Any",
+        "rule": "Observer sees the teacher slow down, re-teach, or pull back when the class signal shows widespread confusion."
+       },
+       {
+        "text": "Student groupings reflect what students showed in recent lessons, not fixed ability labels.",
+        "phase": "Differentiate",
+        "rule": "Teacher, when asked, can name the data that put students in their current group OR groupings have changed within the unit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF PR Standard 1",
+    "name": "Professional Commitments",
+    "indicators": [
+     {
+      "code": "PR 1.2",
+      "name": "Teacher takes an active role in building a professional culture that supports school and district initiatives.",
+      "definition": "Reveal is the adopted curriculum. Implementing it with fidelity is a district initiative. Most PR 1.2 evidence is artifact-based, not walkthrough-observable.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Reveal-aligned tasks make up the core lesson (visible in materials and student work).",
+        "phase": "Any",
+        "rule": "If the day is a Reveal lesson, observer can identify that the materials, anchor task, and practice trace to Reveal — not a parallel resource set."
+       },
+       {
+        "text": "The lesson phase visible in the walkthrough matches the Reveal lesson architecture for that day.",
+        "phase": "Any",
+        "rule": "If the day's Reveal lesson is in Explore & Develop, the observer sees the class in Explore & Develop — not a different structure."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "clarity",
+  "name": "Teacher Clarity",
+  "subtitle": "NEPF-aligned crosswalk · Revision 2",
+  "description": "Walkthrough focused on whether students know what they are learning, why it matters, and how they will demonstrate it. Six aligned NEPF indicators with explicit decision rules so two observers agree on what counts.",
+  "accent": "gold",
+  "icon": "star",
+  "minutes": 8,
+  "isOfficial": true,
+  "source": "Crosswalk: NEPF IP Standards (NDE May 2022) × Teacher Clarity Walkthrough Form (Pleasant Valley Elementary / WCSD). Revision 2 (peer-reviewed look-for research; decision rules on every item) — Draft for Review, 2025-26.",
+  "standards": [
+   {
+    "code": "NEPF Standard 1",
+    "name": "New Learning is Connected to Prior Learning",
+    "indicators": [
+     {
+      "code": "IP 1.3",
+      "name": "Teacher makes clear the purpose and relevance of new learning for all students.",
+      "definition": "Teacher Clarity includes students knowing why they are learning, not just what.",
+      "lookFors": [
+       {
+        "text": "Teacher names how today's learning connects to a larger unit, standard, or longer-term goal.",
+        "rule": "Observer hears the teacher reference the unit, the standard, or where this lesson sits in the sequence."
+       },
+       {
+        "text": "Students, when asked, give a reason this learning matters.",
+        "rule": "Two or more students name a real-world application, a future lesson connection, or a prior-learning link."
+       },
+       {
+        "text": "The grade-level standard is referenced or posted.",
+        "rule": "Standard code or text appears on the board, in materials, or is named by the teacher."
+       },
+       {
+        "text": "Teacher links today's lesson to a prior or upcoming lesson.",
+        "rule": "Observer hears the teacher reference yesterday's work, last week's work, or what comes next."
+       },
+       {
+        "text": "Purpose statements are stated in language multilingual learners can access — short sentences with visual support.",
+        "rule": "If multilingual learners are in the room, the 'why' is visible in writing AND said aloud, with a visual support or example."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 2",
+    "name": "Learning Tasks Have High Cognitive Demand",
+    "indicators": [
+     {
+      "code": "IP 2.3",
+      "name": "Tasks progressively develop all students' cognitive abilities and skills.",
+      "definition": "Teacher Clarity requires the task's cognitive demand to match the learning intention's rigor. Principals will be trained on DOK to support this judgment.",
+      "lookFors": [
+       {
+        "text": "The task's cognitive level matches the rigor of the grade-level standard (DOK).",
+        "rule": "Observer can name the DOK level of the student task and it equals or exceeds the DOK of the posted intention."
+       },
+       {
+        "text": "Students do the cognitive work named in the learning intention.",
+        "rule": "If the intention is 'analyze,' students are analyzing — not selecting, copying, or matching."
+       },
+       {
+        "text": "The task lets students produce evidence of the posted success criteria.",
+        "rule": "Looking at the task, the observer can name what student output would demonstrate the criteria."
+       },
+       {
+        "text": "Task complexity moves from supported to independent across the lesson.",
+        "rule": "Within the visit, the observer sees students working with less teacher scaffold than at the start, OR the teacher signals the move is planned."
+       },
+       {
+        "text": "On-grade-level work is present in the visit.",
+        "rule": "Observer sees at least one task that matches the grade-level standard's expectations — not a backfilled lower-grade substitute."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 4",
+    "name": "Students Understand What & Why They're Learning",
+    "indicators": [
+     {
+      "code": "IP 4.1",
+      "name": "Teacher and all students understand what students are learning, why they are learning it, and how they will know if they have learned it.",
+      "definition": "The clearest NEPF anchor for Teacher Clarity. Direct language match.",
+      "lookFors": [
+       {
+        "text": "Learning intention is posted in student-facing language and visible from where students sit.",
+        "rule": "A written intention is on a board, screen, or chart — student-facing, readable from student seats."
+       },
+       {
+        "text": "Success criteria are posted with the learning intention.",
+        "rule": "Criteria are written down (slide, chart, screen) — describe what proficiency looks like, not what students will do."
+       },
+       {
+        "text": "Teacher names the learning intention aloud at least once during the visit.",
+        "rule": "Observer hears the teacher say what students are learning, not only what they are doing."
+       },
+       {
+        "text": "Students, when asked, name what they are learning today.",
+        "rule": "Two or more students give an answer that matches the posted intention, in their own words."
+       },
+       {
+        "text": "Students, when asked, describe what success looks like.",
+        "rule": "Two or more students name at least one criterion or describe what 'done well' looks like."
+       },
+       {
+        "text": "Learning intention names a concept, skill, or standard — not an activity.",
+        "rule": "The intention starts with a verb tied to learning ('compare,' 'explain,' 'model') — not a task ('finish page 47')."
+       },
+       {
+        "text": "The 'why' of the learning is stated aloud or posted.",
+        "rule": "Observer hears or sees a reason — a real-world use, a future lesson connection, or a prior-learning bridge."
+       }
+      ]
+     },
+     {
+      "code": "IP 4.2",
+      "name": "Teacher structures opportunities for self-monitored learning for all students.",
+      "definition": "Students cannot self-monitor without clear criteria — Teacher Clarity is the precondition.",
+      "lookFors": [
+       {
+        "text": "Students self-assess against the success criteria during the lesson.",
+        "rule": "Observer sees students mark a rubric, color-code work, place themselves on a continuum, or otherwise rate against criteria."
+       },
+       {
+        "text": "Self-monitoring tools are visible and in active use.",
+        "rule": "Checklists, rubrics, learning trackers, or 'I can' statements are visible AND students are using them — not just posted."
+       },
+       {
+        "text": "Students name where they are in their learning relative to the criteria.",
+        "rule": "Two or more students, when asked, place themselves against a criterion ('I can do X but not yet Y')."
+       },
+       {
+        "text": "Students name what they still need to learn or practice.",
+        "rule": "Two or more students, when asked, identify a specific next step tied to the criteria."
+       },
+       {
+        "text": "Reflection time is structured into the lesson with a specific prompt.",
+        "rule": "Observer hears or sees a reflection prompt tied to the day's criteria — not a generic 'how did it go?'"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 5",
+    "name": "Assessment Aligned to Learning",
+    "indicators": [
+     {
+      "code": "IP 5.2",
+      "name": "Teacher aligns assessment opportunities with learning goals and performance criteria.",
+      "definition": "Teacher Clarity in assessment — the check measures what the lesson said it would.",
+      "lookFors": [
+       {
+        "text": "The check for understanding measures the posted learning intention.",
+        "rule": "Observer can match the question, prompt, or task to the posted intention — same concept, same skill."
+       },
+       {
+        "text": "Exit ticket, prompt, or task directly assesses the posted success criteria.",
+        "rule": "Each criterion is testable by what the assessment asks students to produce."
+       },
+       {
+        "text": "Assessment cognitive level matches the intention's cognitive level (DOK).",
+        "rule": "If the intention is at DOK 3, the assessment item requires DOK 3 — not recall."
+       },
+       {
+        "text": "Students know which task counts as the assessment.",
+        "rule": "Two or more students, when asked, can identify the exit ticket, prompt, or task the teacher will look at."
+       },
+       {
+        "text": "A rubric, exemplar, or worked model is present.",
+        "rule": "Observer sees a posted rubric, an anchor paper, or a worked model that clarifies what 'meeting the criteria' looks like."
+       }
+      ]
+     },
+     {
+      "code": "IP 5.4",
+      "name": "Teacher adapts actions based on evidence generated in the lesson for all students.",
+      "definition": "Clear criteria allow criteria-referenced feedback and responsive teaching.",
+      "lookFors": [
+       {
+        "text": "Teacher gives criteria-referenced feedback aloud.",
+        "rule": "Observer hears feedback that names a specific criterion — for example, 'You showed [criterion] when you...'"
+       },
+       {
+        "text": "Feedback tells students what to do next, not only what they did.",
+        "rule": "Observer hears the teacher name a next step, a strategy to try, or a specific revision."
+       },
+       {
+        "text": "Teacher checks for understanding before moving to the next lesson phase.",
+        "rule": "Observer sees a check — thumbs, whiteboards, exit prompt, conference — between phases of the lesson."
+       },
+       {
+        "text": "Teacher names a different next step for at least two different students.",
+        "rule": "Observer hears or sees the teacher give a differentiated next step (not the same direction to everyone)."
+       },
+       {
+        "text": "Small-group, conference, or differentiated task happens during the visit.",
+        "rule": "Observer sees at least one student or group receiving a different task or instruction based on observed evidence."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "visible-learning",
+  "name": "Visible Learning",
+  "subtitle": "NEPF-aligned crosswalk · Revision 2",
+  "description": "Hattie & Yates (2014) principles mapped to NEPF — Know thy impact, the language of learning (intentions, success criteria, feedback), the teacher as activator, deliberate practice, and a climate where errors are welcomed.",
+  "accent": "plum",
+  "icon": "eye",
+  "minutes": 10,
+  "isOfficial": true,
+  "source": "Crosswalk: NEPF IP Standards (NDE May 2022) × Hattie, J. & Yates, G. C. R. (2014). Visible Learning and the Science of How We Learn. Routledge. Revision 2 (book-grounded indicator set; IP 2.4 removed per peer-reviewed look-for research) — Draft for Review, 2025-26.",
+  "standards": [
+   {
+    "code": "NEPF Standard 1",
+    "name": "New Learning is Connected to Prior Learning",
+    "indicators": [
+     {
+      "code": "IP 1.1",
+      "name": "Teacher activates all students' initial understandings of new concepts and skills.",
+      "definition": "Hattie & Yates (2014, Ch. 13-16): prior knowledge is the largest single factor in what students learn from new information; cognitive load is managed by aligning new content to what students already know.",
+      "lookFors": [
+       {
+        "text": "Teacher uses an opener that surfaces what students already know about the topic.",
+        "rule": "Observer sees a prompt, question, routine, or task at the lesson opening that elicits prior knowledge — not a recap of yesterday."
+       },
+       {
+        "text": "Student prior knowledge is recorded publicly and used during instruction.",
+        "rule": "Observer sees student ideas captured (chart, board, sticky notes) AND the teacher refers back to them during the lesson."
+       },
+       {
+        "text": "New content is introduced in chunks that connect to what students just said or showed.",
+        "rule": "Observer hears the teacher make at least one explicit bridge from a student-named idea to the new content."
+       },
+       {
+        "text": "Teacher manages cognitive load — limits new information to what working memory can hold.",
+        "rule": "Observer can describe the chunking: students see one new idea or step at a time, not multiple novel terms or steps stacked."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 2",
+    "name": "Learning Tasks Have High Cognitive Demand",
+    "indicators": [
+     {
+      "code": "IP 2.1",
+      "name": "Tasks purposefully employ all students' cognitive abilities and skills.",
+      "definition": "Hattie & Yates (2014, Ch. 5, 11): academic learning time and deliberate practice. The Goldilocks principle — initial difficulty, but within reach.",
+      "lookFors": [
+       {
+        "text": "The task gives students initial difficulty but is within reach.",
+        "rule": "Observer sees students attempting the task with effort — not finishing in seconds AND not abandoning it."
+       },
+       {
+        "text": "Students are working in academic learning time (engaged with the task, succeeding).",
+        "rule": "At any sampled moment, more than 80 percent of students are visibly working on the assigned academic task and producing."
+       },
+       {
+        "text": "Practice is deliberate — students are working on a specific aspect with feedback, not generic repetition.",
+        "rule": "Observer can name what students are practicing AND identify where feedback or guidance is built in."
+       },
+       {
+        "text": "Teacher signals a clear, attainable short-term goal for the task.",
+        "rule": "Students know what they are trying to accomplish in this work period — observable in posted timer, target, or stated goal."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 3",
+    "name": "Inclusive, Active Participation in Learning",
+    "indicators": [
+     {
+      "code": "IP 3.3",
+      "name": "Teacher assists all students to use existing knowledge and prior experience to make connections and recognize relationships.",
+      "definition": "Hattie & Yates (2014, Ch. 9): the teacher as activator, not facilitator. Explicit teaching and social modelling — including the principle of ostension (deliberately showing and highlighting) — drive learning of complex skills. Drawn from Rosenshine's instructional functions: review, presentation, guided practice, feedback.",
+      "lookFors": [
+       {
+        "text": "Teacher models the thinking or process aloud, naming what they are doing.",
+        "rule": "Observer hears the teacher narrate their reasoning ('First I... because...', 'I notice... so I...') — not only show the answer."
+       },
+       {
+        "text": "Teacher demonstrates progressive steps, not the finished product.",
+        "rule": "The demonstration is broken into observable steps a student could imitate — not a single completed example."
+       },
+       {
+        "text": "Teacher highlights what students should attend to in the model.",
+        "rule": "Observer hears the teacher direct attention to a specific feature ('Watch what I do here', 'Notice that I...')."
+       },
+       {
+        "text": "Guided practice follows the model, with the teacher checking student attempts.",
+        "rule": "Observer sees students attempt the modeled skill while the teacher monitors and corrects in real time."
+       },
+       {
+        "text": "Teacher reviews relevant prior learning before introducing new content.",
+        "rule": "Observer hears or sees a brief, structured review of prior content — not a skipped opening."
+       }
+      ]
+     },
+     {
+      "code": "IP 3.4",
+      "name": "Teacher structures the classroom environment to enable collaboration, participation, and a positive affective experience for all students.",
+      "definition": "Hattie & Yates (2014, Ch. 3, 4, 27): trust between teacher and student is a precondition for learning. Errors are welcomed as opportunities. Students need to feel they can help-seek without losing standing.",
+      "lookFors": [
+       {
+        "text": "Teacher responds to a student error by working with the error, not removing it.",
+        "rule": "Observer sees the teacher use a wrong answer to teach (revoice, ask follow-up, invite class to weigh in) — not skip past it or correct without explanation."
+       },
+       {
+        "text": "Students ask the teacher for help during the lesson.",
+        "rule": "Observer sees at least one student raise a hand, approach the teacher, or otherwise help-seek without negative consequence."
+       },
+       {
+        "text": "Students help each other with the academic work.",
+        "rule": "Observer sees at least one peer-to-peer help interaction tied to the content — not only social talk."
+       },
+       {
+        "text": "Teacher names errors as part of learning, aloud, at least once.",
+        "rule": "Observer hears the teacher reframe an error ('That's useful — let's look at why...', 'Mistakes are how we figure this out')."
+       },
+       {
+        "text": "Classroom routines for participation are visible and in use.",
+        "rule": "Observer can identify the participation structure in use (turn-and-talk, equity sticks, structured share-out) — not freelance hand-raising only."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 4",
+    "name": "Students Understand What & Why They're Learning",
+    "indicators": [
+     {
+      "code": "IP 4.1",
+      "name": "Teacher and all students understand what students are learning, why they are learning it, and how they will know if they have learned it.",
+      "definition": "Hattie & Yates (2014, Introduction; Ch. 8) frame learning intentions, success criteria, and the visibility of success as the foundation of the Visible Learning mind frame. Students must see learning through the eyes of themselves as teachers.",
+      "lookFors": [
+       {
+        "text": "Learning intention names a learning outcome at the surface OR deep level of understanding.",
+        "rule": "The posted intention names knowing, doing, or relating — observer can tell whether today targets surface (acquire) or deep (relate/extend) learning."
+       },
+       {
+        "text": "Success criteria are posted in language students can use to judge their own work.",
+        "rule": "Criteria are written as observable indicators a student could check ('I have explained why...', 'My model shows...')."
+       },
+       {
+        "text": "Students, when asked, name what they are learning AND what success will look like.",
+        "rule": "Two or more students give both pieces — what they are learning and what they will show to demonstrate it."
+       },
+       {
+        "text": "Teacher communicates the learning intention more than once during the visit, in more than one form.",
+        "rule": "Observer hears or sees the intention reinforced (spoken, posted, restated, or referenced on a student artifact)."
+       }
+      ]
+     },
+     {
+      "code": "IP 4.2",
+      "name": "Teacher structures opportunities for self-monitored learning for all students.",
+      "definition": "Hattie & Yates (2014, Introduction): students sharing in the learning task, moving from where they are toward where they want to be. Students see learning through the eyes of themselves as teachers.",
+      "lookFors": [
+       {
+        "text": "Students use a tool to monitor their progress against criteria during the lesson.",
+        "rule": "Observer sees students using a rubric, learning continuum, checklist, or self-rating against the day's criteria."
+       },
+       {
+        "text": "Students name what they need next based on their self-assessment.",
+        "rule": "Two or more students, when asked, identify a specific next step tied to the criteria — not 'I need to try harder.'"
+       },
+       {
+        "text": "Teacher prompts metacognition aloud.",
+        "rule": "Observer hears the teacher ask 'How do you know you have it?', 'What strategy are you using?', or similar."
+       },
+       {
+        "text": "Students revise their work based on their own self-check.",
+        "rule": "Observer sees at least one student revise, re-do, or change work without being told to by the teacher."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 5",
+    "name": "Assessment Integrated into Instruction",
+    "indicators": [
+     {
+      "code": "IP 5.3",
+      "name": "Teacher structures opportunities to generate evidence of learning during the lesson of all students.",
+      "definition": "Hattie & Yates (2014, Introduction, p. xi): teachers as evaluators of their impact. 'Know thy impact' requires gathering evidence in the lesson itself.",
+      "lookFors": [
+       {
+        "text": "Teacher gathers evidence of learning from more than one student during the visit.",
+        "rule": "Observer sees the teacher collect evidence (work, response, talk) from at least three students or groups during the visit."
+       },
+       {
+        "text": "A whole-class check happens during the lesson, not only at the end.",
+        "rule": "Observer sees at least one check (whiteboards, thumbs, structured talk, poll, all-write) before the closing task."
+       },
+       {
+        "text": "Teacher uses evidence to adjust the lesson within the visit.",
+        "rule": "Observer sees a visible adjustment — re-explain, regroup, slow down, change example — tied to what students just showed."
+       }
+      ]
+     },
+     {
+      "code": "IP 5.4",
+      "name": "Teacher adapts actions based on evidence generated in the lesson for all students.",
+      "definition": "Hattie & Yates devote Chapter 8 to feedback. Their central finding: teachers think they give more feedback than students experience; effective feedback answers Where am I going? How am I going? Where to next? Praise is separated from feedback and used lean.",
+      "lookFors": [
+       {
+        "text": "Feedback to students names a criterion or a specific feature of the work — not 'good job' or 'nice.'",
+        "rule": "Observer hears at least one feedback statement that references a criterion, a step, a strategy, or a specific element of the work."
+       },
+       {
+        "text": "Feedback tells students what to do next, not only how they did.",
+        "rule": "Observer hears the teacher name a next move, a revision, or a strategy to try — answering 'Where to next?'"
+       },
+       {
+        "text": "Feedback addresses the task, the process, or the student's self-regulation — not the student as a person.",
+        "rule": "Feedback names what was done or how to do it, not who the student is ('You're so smart' = absent; 'Your strategy was...' = present)."
+       },
+       {
+        "text": "Praise, when given, is separated from informational feedback.",
+        "rule": "Observer can distinguish a praise statement from a feedback statement — they are not blended in the same sentence."
+       },
+       {
+        "text": "Teacher seeks feedback from students about their learning during the lesson.",
+        "rule": "Observer hears the teacher ask students what they understand, what is confusing, or where they are stuck."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "el",
+  "name": "Language Supports",
+  "subtitle": "NEPF-aligned crosswalk · Revision 2",
+  "description": "Language-rich practices that benefit every student and are essential for multilingual learners — content and language objectives, frames and accountable talk, visuals and realia, and routines that distribute participation.",
+  "accent": "navy",
+  "icon": "users",
+  "minutes": 10,
+  "isOfficial": true,
+  "source": "Crosswalk: NEPF IP/PR Standards (NDE May 2022) × WCSD Language Learning Walk Data Collection Form. Revision 2 (decision rules added; IP 2.4 removed per peer-reviewed look-for research; PR 4.1 marked artifact-evidence) — Draft for Review, 2025-26.",
+  "standards": [
+   {
+    "code": "NEPF Standard 2",
+    "name": "Learning Tasks Have High Cognitive Demand",
+    "indicators": [
+     {
+      "code": "IP 2.2",
+      "name": "Tasks place appropriate demands on each student.",
+      "definition": "Differentiation through language scaffolding preserves grade-level content rigor.",
+      "lookFors": [
+       {
+        "text": "Multilingual learners are working on the same content as peers, with language scaffolds.",
+        "rule": "Observer sees ML-identified students engaged in the day's content task — with scaffolds (sentence frames, partner, visuals) — not a different, lower-level task."
+       },
+       {
+        "text": "Proficiency-appropriate supports are in use (chunked text, visuals, frames, partner work).",
+        "rule": "Observer can name at least one specific scaffold for ML students visible in the current task."
+       },
+       {
+        "text": "Students have an opportunity to produce language — speaking or writing — during the visit.",
+        "rule": "Observer sees ML-identified students speak more than a one-word answer OR write more than a fill-in blank during the visit."
+       },
+       {
+        "text": "Graphic organizers structure thinking before student talk or writing.",
+        "rule": "Observer sees a graphic organizer in use AND linked to a student speaking or writing task."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 3",
+    "name": "Inclusive, Active Participation in Learning",
+    "indicators": [
+     {
+      "code": "IP 3.1",
+      "name": "Teacher provides opportunities for extended, productive discourse between teacher and students and among students.",
+      "definition": "Structured discourse with language scaffolds is the heart of language support.",
+      "lookFors": [
+       {
+        "text": "Structured student-to-student discussion happens during the visit.",
+        "rule": "Observer sees a turn-and-talk, partner work, or structured group discussion — not only teacher-led Q&A."
+       },
+       {
+        "text": "Language frames or sentence stems are visible and used.",
+        "rule": "Stems are posted AND observer hears at least one student use one ('I agree with ___ because...')."
+       },
+       {
+        "text": "At least one question asked of students requires a full sentence to answer.",
+        "rule": "Observer hears a question that cannot be answered with yes/no or a single word."
+       },
+       {
+        "text": "Teacher models the academic language students are expected to use.",
+        "rule": "Observer hears the teacher use the target vocabulary or sentence structure in context, more than once."
+       },
+       {
+        "text": "Wait time of 3+ seconds is given before calling on a student.",
+        "rule": "Observer can count to three between the question and the response."
+       },
+       {
+        "text": "Active listening is required and structured.",
+        "rule": "Observer sees or hears a structure that requires students to attend to a peer ('Tell me what your partner said,' 'Add on to what ___ said')."
+       }
+      ]
+     },
+     {
+      "code": "IP 3.2",
+      "name": "Teacher provides opportunities for all students to create and interpret multiple representations.",
+      "definition": "Visuals, realia, and graphic organizers make content comprehensible across language proficiency levels.",
+      "lookFors": [
+       {
+        "text": "Visuals, realia, or graphic organizers are present and tied to the lesson content.",
+        "rule": "Observer can point to a visual support directly linked to today's content — not generic décor."
+       },
+       {
+        "text": "Anchor charts include visual supports, not only text.",
+        "rule": "Posted charts include images, icons, color-coding, or examples — not solid text walls."
+       },
+       {
+        "text": "Manipulatives or concrete objects are available and used during instruction.",
+        "rule": "Students are physically using or referencing the manipulatives during the lesson."
+       },
+       {
+        "text": "Key vocabulary is paired with a visual or example.",
+        "rule": "Each posted target word has a picture, example sentence, or icon attached — not a definition alone."
+       },
+       {
+        "text": "Students show their thinking in more than one mode.",
+        "rule": "Observer sees student output in at least two of: drawing, writing, speaking, gesture, model."
+       }
+      ]
+     },
+     {
+      "code": "IP 3.3",
+      "name": "Teacher assists all students to use existing knowledge and prior experience to make connections and recognize relationships.",
+      "definition": "Multilingual learners' home language and lived experience are learning assets to be drawn on, not bypassed.",
+      "lookFors": [
+       {
+        "text": "Teacher names a cognate when target vocabulary has one in students' home languages.",
+        "rule": "Observer hears the teacher say something like 'In Spanish this is ___, almost the same word' for a relevant term."
+       },
+       {
+        "text": "Students share an experience or example from their own life tied to the content.",
+        "rule": "Observer hears at least one student make a personal or cultural connection invited or accepted by the teacher."
+       },
+       {
+        "text": "Bridges between everyday and academic language are made aloud.",
+        "rule": "Observer hears the teacher translate between an everyday word and an academic term ('We say ___ in talking; in math we call it ___')."
+       },
+       {
+        "text": "Home language is treated as a resource students may use.",
+        "rule": "Observer sees or hears students use home language for thinking, planning, or peer talk without correction or penalty."
+       }
+      ]
+     },
+     {
+      "code": "IP 3.4",
+      "name": "Teacher structures the classroom environment to enable collaboration, participation, and a positive affective experience for all students.",
+      "definition": "Routines and scaffolds make academic language accessible and participation predictable.",
+      "lookFors": [
+       {
+        "text": "Environmental print supports the day's language demands.",
+        "rule": "Word walls, anchor charts, or labels visible in the room match what students are being asked to read, say, or write today."
+       },
+       {
+        "text": "Anchor charts in the room show student work or student language.",
+        "rule": "At least one posted chart includes student writing, student examples, or student-generated language — not teacher-only text."
+       },
+       {
+        "text": "Accountability structures distribute participation beyond hand-raisers.",
+        "rule": "Observer sees a structure in use (numbered heads, equity sticks, group roles, structured share-out) — not only volunteer participation."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF Standard 4",
+    "name": "Students Understand What & Why They're Learning",
+    "indicators": [
+     {
+      "code": "IP 4.1",
+      "name": "Teacher and all students understand what students are learning, why they are learning it, and how they will know if they have learned it.",
+      "definition": "Best EL practice posts BOTH a content objective and a language objective.",
+      "lookFors": [
+       {
+        "text": "Both a content objective AND a language objective are posted.",
+        "rule": "Two distinct objectives are visible — one names the content learning, one names the language students will use."
+       },
+       {
+        "text": "The language objective names a language function (explain, describe, compare, justify).",
+        "rule": "Observer sees a verb that names language use — not 'use vocabulary words' as a generic standalone."
+       },
+       {
+        "text": "Target academic vocabulary is identified and accessible.",
+        "rule": "Today's target words are visible (word wall, slide, anchor chart) with student-facing definitions or images."
+       },
+       {
+        "text": "Success criteria for language production are visible.",
+        "rule": "Students can see what their spoken or written language should include (sentence frame, model paragraph, criteria list)."
+       },
+       {
+        "text": "Students, when asked, name both what they are learning AND the language they need to use.",
+        "rule": "Two or more students give both pieces — content and language."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "NEPF PR Standard 4",
+    "name": "Family Communication & Partnership",
+    "indicators": [
+     {
+      "code": "PR 4.1",
+      "name": "Teacher regularly facilitates two-way communication with parents and guardians, using available tools that are responsive to their language needs.",
+      "definition": "Family communication in the family's language is fundamental to EL support. Evidence here is artifact-based, not walkthrough-observable.",
+      "artifactEvidence": true,
+      "lookFors": [
+       {
+        "text": "Teacher has sent at least one family communication this month in the home languages represented in the class.",
+        "rule": "ParentSquare log or equivalent shows messages sent with translation enabled, or copies of translated materials exist."
+       },
+       {
+        "text": "Family input is documented in instructional or relational decisions.",
+        "rule": "Teacher notes, communication logs, or conferences reference specific family input or family-shared information."
+       },
+       {
+        "text": "Classroom-facing family materials (newsletters, take-homes) are available in home languages.",
+        "rule": "Observer sees translated versions of recent family-facing materials, or evidence translation was requested."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sor",
+  "name": "Science of Reading",
+  "subtitle": "Instructional look-fors",
+  "description": "WCSD Science of Reading instructional look-fors across phonemic awareness, phonics, fluency, vocabulary, and comprehension.",
+  "accent": "navy",
+  "icon": "book",
+  "minutes": 12,
+  "isOfficial": false,
+  "source": "WCSD Science of Reading Instructional Look-Fors (updated Jan 2026). Components should be observed throughout content areas beyond reading.",
+  "standards": [
+   {
+    "code": "PA",
+    "name": "Phonemic Awareness",
+    "indicators": [
+     {
+      "code": "PA.1",
+      "name": "Explicit instruction in phoneme-level tasks",
+      "definition": "Teacher provides explicit instruction in phoneme-level tasks such as isolation, blending, and segmenting.",
+      "lookFors": [
+       {
+        "text": "Teacher names and models the phoneme task before students practice"
+       }
+      ]
+     },
+     {
+      "code": "PA.2",
+      "name": "Corrective feedback",
+      "definition": "Teacher provides immediate and specific feedback on student responses.",
+      "lookFors": [
+       {
+        "text": "Teacher corrects a sound error in the moment with a specific prompt"
+       }
+      ]
+     },
+     {
+      "code": "PA.3",
+      "name": "Multi-sensory support",
+      "definition": "Teacher uses manipulatives, gestures, or visuals to support sound manipulation.",
+      "lookFors": [
+       {
+        "text": "Students tap, push chips, or use gestures for each sound"
+       }
+      ]
+     },
+     {
+      "code": "PA.4",
+      "name": "Oral practice without letters",
+      "definition": "Students engage in oral activities without letters (pure phonemic awareness).",
+      "lookFors": [
+       {
+        "text": "Sound work is done by ear, not with printed letters"
+       }
+      ]
+     },
+     {
+      "code": "PA.5",
+      "name": "Gradual release",
+      "definition": "Lesson includes modeling, guided practice, and independent practice.",
+      "lookFors": [
+       {
+        "text": "I do / we do / you do is visible across the task"
+       }
+      ]
+     },
+     {
+      "code": "PA.6",
+      "name": "Student engagement",
+      "definition": "Students actively respond during phonemic awareness tasks (tapping sounds, saying sounds aloud).",
+      "lookFors": [
+       {
+        "text": "All students respond, not just volunteers"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "PH",
+    "name": "Phonics",
+    "indicators": [
+     {
+      "code": "PH.1",
+      "name": "Explicit, systematic instruction",
+      "definition": "Teacher introduces sound-spelling patterns explicitly and directly, with modeling, guided, and independent practice, aligned to curriculum pacing.",
+      "lookFors": [
+       {
+        "text": "New pattern is taught directly, then practiced with support"
+       }
+      ]
+     },
+     {
+      "code": "PH.2",
+      "name": "Instructional tools",
+      "definition": "Sound wall is actively used and referenced; Elkonin boxes and tapping & mapping tools are used when appropriate.",
+      "lookFors": [
+       {
+        "text": "Teacher and students reference the sound wall during the lesson"
+       }
+      ]
+     },
+     {
+      "code": "PH.3",
+      "name": "Strategy reinforcement",
+      "definition": "Decoding strategies are explicitly reinforced during reading.",
+      "lookFors": [
+       {
+        "text": "Teacher prompts a decoding strategy when a student is stuck"
+       }
+      ]
+     },
+     {
+      "code": "PH.4",
+      "name": "Speech-to-print emphasis",
+      "definition": "Phonemes are taught before graphemes (speech-to-print emphasis).",
+      "lookFors": [
+       {
+        "text": "Instruction starts from the sound, then maps to the spelling"
+       }
+      ]
+     },
+     {
+      "code": "PH.5",
+      "name": "Student application in writing",
+      "definition": "Students encode words by segmenting sounds and matching graphemes.",
+      "lookFors": [
+       {
+        "text": "Students spell by segmenting sounds and writing matching letters"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "FL",
+    "name": "Fluency",
+    "indicators": [
+     {
+      "code": "FL.1",
+      "name": "Model fluent reading",
+      "definition": "Teacher reads aloud with expression and phrasing; students follow along with eyes on text.",
+      "lookFors": [
+       {
+        "text": "Teacher reads a passage modeling pace and expression"
+       }
+      ]
+     },
+     {
+      "code": "FL.2",
+      "name": "Repeated reading",
+      "definition": "Multiple readings of the same passage with noticeable improvement and progress tracking.",
+      "lookFors": [
+       {
+        "text": "Students reread a passage and track rate or accuracy"
+       }
+      ]
+     },
+     {
+      "code": "FL.3",
+      "name": "Choral and echo reading",
+      "definition": "Whole-group choral or echo reading in unison; teacher models pace and tone; text aligns with decoding level.",
+      "lookFors": [
+       {
+        "text": "Group reads in unison or echoes short segments after the teacher"
+       }
+      ]
+     },
+     {
+      "code": "FL.4",
+      "name": "Partner reading",
+      "definition": "Strategic pairing with structured turns and clear roles; decodable or instructional-level text.",
+      "lookFors": [
+       {
+        "text": "Partners take structured turns with assigned roles"
+       }
+      ]
+     },
+     {
+      "code": "FL.5",
+      "name": "Prosody and expression",
+      "definition": "Reader's theater or similar; students practice expressive reading and connect prosody to comprehension.",
+      "lookFors": [
+       {
+        "text": "Students read expressively and discuss meaning"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "VO",
+    "name": "Vocabulary",
+    "indicators": [
+     {
+      "code": "VO.1",
+      "name": "Explicit vocabulary instruction",
+      "definition": "Directly teaches word meanings with examples and non-examples and revisits the word across the lesson.",
+      "lookFors": [
+       {
+        "text": "Target word is taught directly and revisited in the lesson"
+       }
+      ]
+     },
+     {
+      "code": "VO.2",
+      "name": "Tiered word selection",
+      "definition": "Selects high-utility Tier 2 words and key Tier 3 words and explains why they matter for comprehension.",
+      "lookFors": [
+       {
+        "text": "Chosen words are high-utility and tied to the text"
+       }
+      ]
+     },
+     {
+      "code": "VO.3",
+      "name": "Contextual instruction",
+      "definition": "Introduces vocabulary within meaningful contexts such as read-alouds, shared reading, or content texts.",
+      "lookFors": [
+       {
+        "text": "Word is introduced in the context of a sentence or text"
+       }
+      ]
+     },
+     {
+      "code": "VO.4",
+      "name": "Student-friendly definitions",
+      "definition": "Provides clear, student-friendly definitions with visuals, gestures, or analogies.",
+      "lookFors": [
+       {
+        "text": "Definition is in kid-friendly language, not dictionary-only"
+       }
+      ]
+     },
+     {
+      "code": "VO.5",
+      "name": "Word-learning strategies",
+      "definition": "Models context clues, prefixes/suffixes, and word parts and prompts students to try a strategy.",
+      "lookFors": [
+       {
+        "text": "Teacher thinks aloud about how to figure out a word"
+       }
+      ]
+     },
+     {
+      "code": "VO.6",
+      "name": "Interactive engagement and review",
+      "definition": "Quick activities (turn-and-talk, word sorts, games) plus review of prior words in warm-ups, exit tickets, or word walls.",
+      "lookFors": [
+       {
+        "text": "Students say, hear, and use new words; prior words are revisited"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "CO",
+    "name": "Comprehension",
+    "indicators": [
+     {
+      "code": "CO.1",
+      "name": "Background knowledge activation",
+      "definition": "Teacher activates or builds background knowledge before reading.",
+      "lookFors": [
+       {
+        "text": "Teacher previews the knowledge needed for the text"
+       }
+      ]
+     },
+     {
+      "code": "CO.2",
+      "name": "Strategy modeling",
+      "definition": "Teacher models comprehension strategies during read-alouds or shared reading.",
+      "lookFors": [
+       {
+        "text": "Teacher thinks aloud using a comprehension strategy"
+       }
+      ]
+     },
+     {
+      "code": "CO.3",
+      "name": "Text structure awareness",
+      "definition": "Helps students identify and use text structures (cause-effect, compare-contrast) to aid comprehension.",
+      "lookFors": [
+       {
+        "text": "Students name or use a text structure"
+       }
+      ]
+     },
+     {
+      "code": "CO.4",
+      "name": "Purposeful questioning",
+      "definition": "Teacher uses text-dependent questions that require thinking beyond recall.",
+      "lookFors": [
+       {
+        "text": "Questions require evidence and inference, not just recall"
+       }
+      ]
+     },
+     {
+      "code": "CO.5",
+      "name": "Vocabulary-comprehension link",
+      "definition": "Vocabulary instruction is used to support deeper understanding of complex texts.",
+      "lookFors": [
+       {
+        "text": "Word work connects directly to understanding the text"
+       }
+      ]
+     },
+     {
+      "code": "CO.6",
+      "name": "Scaffolded discussion",
+      "definition": "Students engage in structured discussions (think-pair-share, Socratic seminar) to deepen understanding.",
+      "lookFors": [
+       {
+        "text": "A discussion structure gives every student a turn"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "reveal-math-walk",
+  "name": "Reveal Math",
+  "subtitle": "Walkthrough & observation checklist",
+  "description": "Reveal Math walk-through and observation look-fors by lesson component, from Launch through Differentiate (district K-5 math curriculum).",
+  "accent": "sage",
+  "icon": "grid",
+  "minutes": 10,
+  "isOfficial": false,
+  "source": "Reveal Math Walkthrough and Observation Checklist (McGraw Hill / WCSD).",
+  "standards": [
+   {
+    "code": "LA",
+    "name": "Launch",
+    "indicators": [
+     {
+      "code": "LA.1",
+      "name": "Purposeful questions and discussion",
+      "definition": "Student thinking is fostered through meaningful discussion; teacher poses purposeful questions.",
+      "lookFors": [
+       {
+        "text": "Teacher poses a question that opens student thinking"
+       }
+      ]
+     },
+     {
+      "code": "LA.2",
+      "name": "Model sense-making",
+      "definition": "Focus is on exploration and sense-making; teacher models sense-making.",
+      "lookFors": [
+       {
+        "text": "Teacher models making sense of the problem, not just steps"
+       }
+      ]
+     },
+     {
+      "code": "LA.3",
+      "name": "Establish learning goal",
+      "definition": "Teacher establishes the learning goal/outcome; students are familiar with Sense-Making Routines.",
+      "lookFors": [
+       {
+        "text": "The goal is named and a sense-making routine is in use"
+       }
+      ]
+     },
+     {
+      "code": "LA.4",
+      "name": "Students share strategies",
+      "definition": "Students frequently share strategies and collaborate with peers.",
+      "lookFors": [
+       {
+        "text": "Students explain their approach to peers"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "ED",
+    "name": "Explore and Develop",
+    "indicators": [
+     {
+      "code": "ED.1",
+      "name": "Productive struggle",
+      "definition": "Students engage in productive struggle and the teacher supports it.",
+      "lookFors": [
+       {
+        "text": "Students work through difficulty before being shown a method"
+       }
+      ]
+     },
+     {
+      "code": "ED.2",
+      "name": "Problem solving emphasized",
+      "definition": "Problem solving is continually emphasized; students develop and test hypotheses.",
+      "lookFors": [
+       {
+        "text": "Students try, test, and revise an approach"
+       }
+      ]
+     },
+     {
+      "code": "ED.3",
+      "name": "Language of math",
+      "definition": "Students use the language of math (academic vocabulary) to demonstrate understanding.",
+      "lookFors": [
+       {
+        "text": "Students use math vocabulary when explaining"
+       }
+      ]
+     },
+     {
+      "code": "ED.4",
+      "name": "Observe and adjust",
+      "definition": "Teacher continually observes and adjusts instruction and names various strategies.",
+      "lookFors": [
+       {
+        "text": "Teacher adjusts based on what students are doing"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "GE",
+    "name": "Guided Exploration",
+    "indicators": [
+     {
+      "code": "GE.1",
+      "name": "Rich discourse",
+      "definition": "Teacher promotes rich discourse about the concept.",
+      "lookFors": [
+       {
+        "text": "Students respond to each other's mathematical ideas"
+       }
+      ]
+     },
+     {
+      "code": "GE.2",
+      "name": "Model mathematical thinking",
+      "definition": "Teacher models mathematical thinking using various strategies.",
+      "lookFors": [
+       {
+        "text": "Teacher shows more than one way to reason"
+       }
+      ]
+     },
+     {
+      "code": "GE.3",
+      "name": "Flexibility with number",
+      "definition": "Students demonstrate flexibility with numbers and operations and use manipulatives or tools to model.",
+      "lookFors": [
+       {
+        "text": "Students model with tools and show flexible strategies"
+       }
+      ]
+     },
+     {
+      "code": "GE.4",
+      "name": "Construct arguments",
+      "definition": "Students construct arguments to support their thinking.",
+      "lookFors": [
+       {
+        "text": "Students justify why a strategy works"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "PR",
+    "name": "Practice and Reflect",
+    "indicators": [
+     {
+      "code": "PR.1",
+      "name": "Practice concepts",
+      "definition": "Students practice lesson concepts to ensure they are understood.",
+      "lookFors": [
+       {
+        "text": "Students practice the day's concept"
+       }
+      ]
+     },
+     {
+      "code": "PR.2",
+      "name": "Reflect on learning",
+      "definition": "Students reflect on their learning.",
+      "lookFors": [
+       {
+        "text": "Students name what they learned or how they did"
+       }
+      ]
+     },
+     {
+      "code": "PR.3",
+      "name": "Monitor progress",
+      "definition": "Teacher monitors student progress.",
+      "lookFors": [
+       {
+        "text": "Teacher checks individual progress during practice"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "DA",
+    "name": "Daily Assessment",
+    "indicators": [
+     {
+      "code": "DA.1",
+      "name": "Exit ticket / On My Own",
+      "definition": "Students complete the assigned Exit Ticket and/or On My Own to demonstrate concepts learned.",
+      "lookFors": [
+       {
+        "text": "Students complete an exit ticket or On My Own"
+       }
+      ]
+     },
+     {
+      "code": "DA.2",
+      "name": "Data informs differentiation",
+      "definition": "Teacher uses data to inform daily differentiation or progress monitoring.",
+      "lookFors": [
+       {
+        "text": "Teacher uses today's data to plan next steps"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "DI",
+    "name": "Differentiate",
+    "indicators": [
+     {
+      "code": "DI.1",
+      "name": "Meet individual needs",
+      "definition": "Provisions are made to meet the needs of individual students; students are grouped based on data.",
+      "lookFors": [
+       {
+        "text": "Grouping or tasks are matched to student need"
+       }
+      ]
+     },
+     {
+      "code": "DI.2",
+      "name": "Build proficiency",
+      "definition": "Students build proficiency appropriate for their level and work on appropriate tasks to reinforce understanding.",
+      "lookFors": [
+       {
+        "text": "Students work on right-level reinforcement tasks"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "language-walk",
+  "name": "Language Learning Walk",
+  "subtitle": "Language-based look-fors",
+  "description": "WCSD Language Learning Walk: language-based look-fors across environment, speaking and listening, reading, and writing.",
+  "accent": "coral",
+  "icon": "users",
+  "minutes": 10,
+  "isOfficial": false,
+  "source": "WCSD Language Learning Walk Data Collection Form.",
+  "standards": [
+   {
+    "code": "EN",
+    "name": "Environment",
+    "indicators": [
+     {
+      "code": "EN.1",
+      "name": "Anchor charts used by students",
+      "definition": "Anchor charts are authored and used by students.",
+      "lookFors": [
+       {
+        "text": "Students reference anchor charts they helped build"
+       }
+      ]
+     },
+     {
+      "code": "EN.2",
+      "name": "Language objectives posted",
+      "definition": "Objectives, learning intentions, or success criteria are posted that address language expectations.",
+      "lookFors": [
+       {
+        "text": "Posted intentions name a language expectation"
+       }
+      ]
+     },
+     {
+      "code": "EN.3",
+      "name": "Environmental print",
+      "definition": "Environmental print scaffolds language (visuals, realia, graphic organizers, student work samples).",
+      "lookFors": [
+       {
+        "text": "Visuals and print support language on the walls"
+       }
+      ]
+     },
+     {
+      "code": "EN.4",
+      "name": "System of accountability",
+      "definition": "A system of accountability is in use (sticks, numbered spoons, group roles).",
+      "lookFors": [
+       {
+        "text": "A structure ensures all students participate"
+       }
+      ]
+     },
+     {
+      "code": "EN.5",
+      "name": "Teacher scaffolds",
+      "definition": "Teacher scaffolds language with wait time, paraphrasing, modeling, and strategic grouping.",
+      "lookFors": [
+       {
+        "text": "Teacher uses wait time and modeling to support language"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "SL",
+    "name": "Speaking and Listening",
+    "indicators": [
+     {
+      "code": "SL.1",
+      "name": "Student-to-student discussion",
+      "definition": "Opportunities for student-to-student discussion that enhance content understanding.",
+      "lookFors": [
+       {
+        "text": "Students talk with peers about the content"
+       }
+      ]
+     },
+     {
+      "code": "SL.2",
+      "name": "Questions require sentences",
+      "definition": "Questions asked require the use of sentence(s) to answer.",
+      "lookFors": [
+       {
+        "text": "Answers require a full sentence, not one word"
+       }
+      ]
+     },
+     {
+      "code": "SL.3",
+      "name": "Academic language required",
+      "definition": "Questions asked require the use of academic language.",
+      "lookFors": [
+       {
+        "text": "Students use academic vocabulary to respond"
+       }
+      ]
+     },
+     {
+      "code": "SL.4",
+      "name": "Language expectations stated",
+      "definition": "Language expectations are stated to students before talking.",
+      "lookFors": [
+       {
+        "text": "Teacher sets the language expectation before talk time"
+       }
+      ]
+     },
+     {
+      "code": "SL.5",
+      "name": "Active listening required",
+      "definition": "An active listening requirement is in place (report what a partner said, listen for expectations).",
+      "lookFors": [
+       {
+        "text": "Students must report or act on what a partner said"
+       }
+      ]
+     },
+     {
+      "code": "SL.6",
+      "name": "Language frames modeled",
+      "definition": "Language frames are modeled and given as needed.",
+      "lookFors": [
+       {
+        "text": "Sentence frames support student talk where needed"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "RD",
+    "name": "Reading",
+    "indicators": [
+     {
+      "code": "RD.1",
+      "name": "Text chunked for processing",
+      "definition": "Text is chunked and planned for with opportunities for oral and self-processing.",
+      "lookFors": [
+       {
+        "text": "Students process text in manageable chunks"
+       }
+      ]
+     },
+     {
+      "code": "RD.2",
+      "name": "Comprehensibility supports",
+      "definition": "Visuals and other proficiency level-appropriate supports assist with text comprehensibility.",
+      "lookFors": [
+       {
+        "text": "Supports make the text accessible to all levels"
+       }
+      ]
+     },
+     {
+      "code": "RD.3",
+      "name": "Academic vocabulary planned",
+      "definition": "Academic vocabulary has been planned for.",
+      "lookFors": [
+       {
+        "text": "Key vocabulary is pre-taught or supported"
+       }
+      ]
+     },
+     {
+      "code": "RD.4",
+      "name": "Checks for understanding",
+      "definition": "Checks for understanding that address language are used.",
+      "lookFors": [
+       {
+        "text": "Teacher checks language as well as content"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "WR",
+    "name": "Writing",
+    "indicators": [
+     {
+      "code": "WR.1",
+      "name": "Language expectations in task",
+      "definition": "Writing task includes language vocabulary, forms, and discourse expectations.",
+      "lookFors": [
+       {
+        "text": "The writing task names language expectations"
+       }
+      ]
+     },
+     {
+      "code": "WR.2",
+      "name": "Oral processing before writing",
+      "definition": "Oral processing happens prior to writing.",
+      "lookFors": [
+       {
+        "text": "Students talk it out before they write"
+       }
+      ]
+     },
+     {
+      "code": "WR.3",
+      "name": "Graphic organizers",
+      "definition": "Graphic organizers are used as needed.",
+      "lookFors": [
+       {
+        "text": "Organizers support planning where needed"
+       }
+      ]
+     },
+     {
+      "code": "WR.4",
+      "name": "Frames and word banks",
+      "definition": "Language frames and word walls/banks are available as needed.",
+      "lookFors": [
+       {
+        "text": "Frames and word banks support writing"
+       }
+      ]
+     },
+     {
+      "code": "WR.5",
+      "name": "Writing conferencing",
+      "definition": "Writing conferencing occurs.",
+      "lookFors": [
+       {
+        "text": "Teacher confers with students about their writing"
+       }
+      ]
+     },
+     {
+      "code": "WR.6",
+      "name": "Mentor texts and models",
+      "definition": "Mentor texts or models are used.",
+      "lookFors": [
+       {
+        "text": "A model or mentor text guides the writing"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teacher-clarity-walk",
+  "name": "Teacher Clarity",
+  "subtitle": "Walkthrough form",
+  "description": "Teacher Clarity walkthrough: learning intentions, success criteria, task alignment, and assessment.",
+  "accent": "gold",
+  "icon": "star",
+  "minutes": 8,
+  "isOfficial": false,
+  "source": "WCSD Teacher Clarity Walkthrough Form.",
+  "standards": [
+   {
+    "code": "LI",
+    "name": "Learning Intentions",
+    "indicators": [
+     {
+      "code": "LI.1",
+      "name": "Posted visually",
+      "definition": "Learning intention is posted visually.",
+      "lookFors": [
+       {
+        "text": "The learning intention is visible in the room"
+       }
+      ]
+     },
+     {
+      "code": "LI.2",
+      "name": "Referenced during instruction",
+      "definition": "Learning intention is referenced during instruction.",
+      "lookFors": [
+       {
+        "text": "Teacher refers back to the intention mid-lesson"
+       }
+      ]
+     },
+     {
+      "code": "LI.3",
+      "name": "Student-friendly language",
+      "definition": "Stated explicitly to students in student-friendly language.",
+      "lookFors": [
+       {
+        "text": "The intention is worded for students, not just adults"
+       }
+      ]
+     },
+     {
+      "code": "LI.4",
+      "name": "Aligned to grade-level standards",
+      "definition": "Learning intention is aligned to grade-level standards.",
+      "lookFors": [
+       {
+        "text": "The intention maps to a grade-level standard"
+       }
+      ]
+     },
+     {
+      "code": "LI.5",
+      "name": "Students can express it",
+      "definition": "Students are able to express the learning intention(s) today.",
+      "lookFors": [
+       {
+        "text": "A student can say what they are learning"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "SC",
+    "name": "Success Criteria",
+    "indicators": [
+     {
+      "code": "SC.1",
+      "name": "Clear and communicated",
+      "definition": "Success criteria are clear and communicated, verbally or posted.",
+      "lookFors": [
+       {
+        "text": "Criteria are stated or posted"
+       }
+      ]
+     },
+     {
+      "code": "SC.2",
+      "name": "Students know the target",
+      "definition": "Students know what they are aiming for (meeting the learning intention).",
+      "lookFors": [
+       {
+        "text": "Students can describe what success looks like"
+       }
+      ]
+     },
+     {
+      "code": "SC.3",
+      "name": "Criteria align with learning",
+      "definition": "Criteria align with what students are learning and why.",
+      "lookFors": [
+       {
+        "text": "Criteria match the day's learning and purpose"
+       }
+      ]
+     },
+     {
+      "code": "SC.4",
+      "name": "Students articulate what and why",
+      "definition": "Students can articulate what they are learning and why.",
+      "lookFors": [
+       {
+        "text": "A student explains what and why they are learning"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "TA",
+    "name": "Task Alignment",
+    "indicators": [
+     {
+      "code": "TA.1",
+      "name": "Tasks aligned to intention",
+      "definition": "Student tasks are directly aligned to the stated learning intention.",
+      "lookFors": [
+       {
+        "text": "The task clearly serves the learning intention"
+       }
+      ]
+     },
+     {
+      "code": "TA.2",
+      "name": "Cognitive level matches rigor",
+      "definition": "Cognitive level of the task matches the rigor of the standard.",
+      "lookFors": [
+       {
+        "text": "Task rigor matches the standard, not below it"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "code": "AS",
+    "name": "Assessment",
+    "indicators": [
+     {
+      "code": "AS.1",
+      "name": "Assessment aligned to intention",
+      "definition": "Assessment is aligned with the learning intention.",
+      "lookFors": [
+       {
+        "text": "What is assessed matches what is being learned"
+       }
+      ]
+     },
+     {
+      "code": "AS.2",
+      "name": "Feedback and adjustment",
+      "definition": "Feedback is provided and the lesson is adjusted based on assessment results.",
+      "lookFors": [
+       {
+        "text": "Teacher adjusts based on what students show"
+       }
+      ]
+     },
+     {
+      "code": "AS.3",
+      "name": "Multiple forms available",
+      "definition": "Multiple forms of assessment are used or available if needed.",
+      "lookFors": [
+       {
+        "text": "More than one way to show understanding is available"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+var GROUPS=[
+ {
+  "label": "NEPF official",
+  "ids": [
+   "nepf-ip",
+   "nepf-pr",
+   "nepf-specialized"
+  ]
+ },
+ {
+  "label": "Danielson & Specialized Programs",
+  "ids": [
+   "danielson",
+   "spec-programs-byprogram"
+  ]
+ },
+ {
+  "label": "NEPF crosswalks · reference only",
+  "muted": true,
+  "ids": [
+   "reveal-math",
+   "clarity",
+   "visible-learning",
+   "el"
+  ]
+ },
+ {
+  "label": "Standard walkthrough forms · reference only",
+  "muted": true,
+  "ids": [
+   "sor",
+   "reveal-math-walk",
+   "language-walk",
+   "teacher-clarity-walk"
+  ]
+ }
+];
+var PALETTE=['#534AB7','#185FA5','#0F6E56','#854F0B','#993C1D','#7a4ea8','#3B6D11','#1f6f8b'];
+var FORMDOT={plum:'#6b4a8a',navy:'#0F2A4A',sage:'#2f8f6b',coral:'#d85a30',gold:'#C9A227',dashed:'#9aa3b2',teal:'#1f6f8b'};
+var FOCUSCOLOR={sage:'#2f8f6b',gold:'#C9A227',plum:'#6b4a8a',navy:'#0F2A4A',coral:'#d85a30',teal:'#1f6f8b'};
+function crosswalksFor(f,code){
+ if(!f.focuses) return [];
+ return f.focuses.filter(function(fo){return fo.indicators&&fo.indicators[code]&&fo.indicators[code].length;})
+   .map(function(fo){return {label:fo.label,color:FOCUSCOLOR[fo.color]||'#888',items:fo.indicators[code]};});
+}
+function xwHtmlScreen(f,code){
+ var xs=crosswalksFor(f,code); if(!xs.length) return '';
+ return '<div class="xwwrap">'+xs.map(function(x){
+   var lis=x.items.map(function(it){var rule=it.rule?'<div class="lfrule">Decision: '+esc(it.rule)+'</div>':'';return '<li><span class="m" style="background:'+x.color+'"></span><span><span class="tx">'+esc(it.text||'')+'</span>'+rule+'</span></li>';}).join('');
+   return '<div class="xw"><div class="xwlabel" style="color:'+x.color+';border-color:'+x.color+'">&#8627; '+esc(x.label)+' crosswalk</div><ul class="lf">'+lis+'</ul></div>';
+ }).join('')+'</div>';
+}
+function xwCell(f,code){
+ var xs=crosswalksFor(f,code); if(!xs.length) return '';
+ return xs.map(function(x){
+   return '<div style="margin-top:5px"><b style="color:'+x.color+'">&#8627; '+esc(x.label)+':</b> '+x.items.map(function(it){return esc(it.text||'');}).join(' &bull; ')+'</div>';
+ }).join('');
+}
+var cur=GROUPS[0].ids[0];
+function esc(s){return (s==null?'':''+s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function form(id){for(var i=0;i<FORMS.length;i++)if(FORMS[i].id===id)return FORMS[i];return null;}
+function indCount(f){var n=0;f.standards.forEach(function(s){n+=s.indicators.length;});return n;}
+function catOf(id){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].ids.indexOf(id)>=0)return GROUPS[i].label;return '';}
+function render(){
+ var f=form(cur)||form(GROUPS[0].ids[0]);
+ var side=GROUPS.map(function(g){
+   var items=g.ids.map(function(id){var x=form(id);if(!x)return '';return '<div class="fitem '+(g.muted?'muted ':'')+(x.id===cur?'on':'')+'" data-form="'+x.id+'"><span class="dot" style="background:'+(FORMDOT[x.accent]||'#888')+'"></span>'+esc(x.name)+'<span class="cnt">'+x.standards.length+' / '+indCount(x)+'</span></div>';}).join('');
+   return '<div class="sidehead'+(g.muted?' mutedhead':'')+'">'+esc(g.label)+'</div>'+items;
+ }).join('');
+ var leg=f.standards.map(function(s,i){var c=PALETTE[i%PALETTE.length];return '<span class="lchip"><span class="dot" style="background:'+c+';margin:0"></span>'+esc(s.code)+(s.name?' &middot; '+esc(s.name):'')+'</span>';}).join('');
+ var body='<div class="fhead"><div><div class="nm">'+esc(f.name)+'<span class="catbadge">'+esc(catOf(f.id))+'</span></div><div class="st">'+esc(f.subtitle||'')+' &middot; '+f.standards.length+' standards &middot; '+indCount(f)+' indicators</div>'+(f.source?'<div class="src">Source: '+esc(f.source)+'</div>':'')+'</div>'+
+   '<button class="btn pri dlbtn" data-act="word">Download this walkthrough (Word)</button></div><div class="legend">'+leg+'</div>';
+ f.standards.forEach(function(s,i){
+  var c=PALETTE[i%PALETTE.length];
+  body+='<div class="std"><div class="stdbar" style="background:'+c+'"><span class="code">'+esc(s.code)+'</span><span class="nm">'+esc(s.name||'')+'</span><span class="n">'+s.indicators.length+' indicators</span></div><div class="stdbody">';
+  s.indicators.forEach(function(it){
+   var lfs=(it.lookFors||[]);
+   var lfHtml=lfs.length?('<ul class="lf">'+lfs.map(function(x){
+     var ph=x.phase?'<span class="lfphase" style="color:'+c+'">['+esc(x.phase)+'] </span>':'';
+     var rule=x.rule?'<div class="lfrule">Decision: '+esc(x.rule)+'</div>':'';
+     return '<li><span class="m" style="background:'+c+'"></span><span><span class="tx">'+ph+esc(x.text||'')+'</span>'+rule+'</span></li>';
+   }).join('')+'</ul>'):'<div class="nolf">No look-fors listed</div>';
+   var art=it.artifactEvidence?'<span class="art">artifact evidence</span>':'';
+   body+='<div class="ind"><div class="ileft"><div class="top"><span class="icode" style="color:'+c+'">'+esc(it.code)+'</span><span class="iname">'+esc(it.name)+art+'</span></div>'+(it.definition?'<div class="idef">'+esc(it.definition)+'</div>':'')+'</div>'+
+     '<div class="lookpanel" style="background:'+c+'12;border-left:3px solid '+c+'"><div class="looklabel" style="color:'+c+'">Look-fors</div>'+lfHtml+xwHtmlScreen(f,it.code)+'</div></div>';
+  });
+  body+='</div></div>';
+ });
+ document.getElementById('app').innerHTML='<div class="layout"><div class="side">'+side+'</div><div>'+body+'</div></div><div id="printarea">'+paDoc(f)+'</div>';
+}
+function lfCell(it,f){
+ var base=(it.lookFors||[]).map(function(x){
+   var ph=x.phase?'['+esc(x.phase)+'] ':'';
+   var rule=x.rule?'<br><span style="color:#888">Decision: '+esc(x.rule)+'</span>':'';
+   return '&bull; '+ph+esc(x.text||'')+rule;
+ }).join('<br>')||'&mdash;';
+ return base+(f?xwCell(f,it.code):'');
+}
+function paDoc(f){
+ var h='<div class="pa-title">WCSD Walk Frameworks</div><div class="pa-name">'+esc(f.name)+'</div><div class="pa-cat">'+esc(catOf(f.id))+'</div>';
+ if(f.subtitle)h+='<div class="pa-sub">'+esc(f.subtitle)+'</div>';
+ h+='<div class="pa-meta">Reviewer: ____________________&nbsp;&nbsp;&nbsp;Date: __________&nbsp;&nbsp;&nbsp;Use the right column for suggested changes and comments.</div>';
+ if(f.source)h+='<div class="pa-src">Source: '+esc(f.source)+'</div>';
+ f.standards.forEach(function(s,i){var c=PALETTE[i%PALETTE.length];
+  h+='<div class="pa-stdbar" style="background:'+c+'">'+esc(s.code)+' &mdash; '+esc(s.name||'')+'</div>';
+  h+='<table><tr class="hdr"><td style="width:34%">Indicator</td><td style="width:34%">Look-fors</td><td style="width:32%">Changes / comments</td></tr>';
+  s.indicators.forEach(function(it){
+   h+='<tr><td><b style="color:'+c+'">'+esc(it.code)+'</b> <b>'+esc(it.name)+'</b>'+(it.artifactEvidence?' <i style="color:#5b3f7a">[artifact evidence]</i>':'')+(it.definition?'<br><span style="color:#555">'+esc(it.definition)+'</span>':'')+'</td><td>'+lfCell(it,f)+'</td><td class="chg">&nbsp;</td></tr>';
+  });
+  h+='</table>';
+ });
+ return h;
+}
+function wordDoc(list){
+ var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>WCSD Walk Frameworks</title></head><body style="font-family:Calibri,Arial,sans-serif;color:#1a2233">';
+ list.forEach(function(f,fi){
+  if(fi>0)h+='<br style="page-break-before:always">';
+  h+='<p style="font-size:20pt;font-weight:bold;color:#0F2A4A;margin:0">WCSD Walk Frameworks</p>';
+  h+='<p style="font-size:15pt;font-weight:bold;margin:4pt 0 0">'+esc(f.name)+'</p>';
+  h+='<p style="font-size:10pt;color:#01528A;font-weight:bold;margin:0">'+esc(catOf(f.id))+'</p>';
+  if(f.subtitle)h+='<p style="font-size:10pt;color:#666;margin:2pt 0">'+esc(f.subtitle)+'</p>';
+  h+='<p style="font-size:9pt;color:#777;margin:0 0 8pt">Reviewer: ____________________   Date: __________   Use the right-hand column for suggested changes and comments.</p>';
+  if(f.source)h+='<p style="font-size:8pt;color:#999;margin:0 0 8pt">Source: '+esc(f.source)+'</p>';
+  f.standards.forEach(function(s,i){var c=PALETTE[i%PALETTE.length];
+   h+='<p style="font-size:12pt;font-weight:bold;color:#ffffff;background:'+c+';padding:5pt 8pt;margin:10pt 0 0">'+esc(s.code)+' &mdash; '+esc(s.name||'')+'</p>';
+   h+='<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:10pt;margin-top:2pt"><tr style="background:#eef0f4"><td width="34%" style="font-weight:bold">Indicator</td><td width="34%" style="font-weight:bold">Look-fors</td><td width="32%" style="font-weight:bold">Changes / comments</td></tr>';
+   s.indicators.forEach(function(it){
+    h+='<tr><td valign="top"><b style="color:'+c+'">'+esc(it.code)+'</b> <b>'+esc(it.name)+'</b>'+(it.artifactEvidence?' <i style="color:#5b3f7a">[artifact evidence]</i>':'')+(it.definition?'<br><span style="color:#555">'+esc(it.definition)+'</span>':'')+'</td><td valign="top" style="color:#333">'+lfCell(it,f)+'</td><td valign="top" style="background:#fffdf5">&nbsp;</td></tr>';
+   });
+   h+='</table>';
+  });
+ });
+ return h+'</body></html>';
+}
+function dl(name,content){var b=new Blob(['﻿'+content],{type:'application/msword'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},120);}
+function slug(s){return (s||'form').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');}
+document.addEventListener('click',function(e){
+ var fi=e.target.closest?e.target.closest('.fitem'):null;
+ if(fi){cur=fi.getAttribute('data-form');render();window.scrollTo(0,0);return;}
+ var b=e.target.closest?e.target.closest('[data-act]'):null;if(!b)return;
+ var a=b.getAttribute('data-act');
+ if(a==='print')window.print();
+ else if(a==='word'){var f=form(cur);dl('WCSD-Walk-Frameworks-'+slug(f.name)+'.doc',wordDoc([f]));}
+ else if(a==='wordall'){dl('WCSD-Walk-Frameworks-all.doc',wordDoc(FORMS));}
+});
+render();
+</script>
+</body>
+</html>
