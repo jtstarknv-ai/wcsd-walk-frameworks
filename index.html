@@ -83,7 +83,7 @@ var FORMS = [
   "id": "nepf-ip",
   "name": "NEPF IP",
   "subtitle": "Nevada Educator Performance Framework",
-  "description": "Nevada's state-adopted framework for instructional practice. Five standards, 19 indicators, with Highly Effective Look-fors on every indicator.",
+  "description": "Nevada's state-adopted framework for instructional practice. Five standards, 19 descriptors, with Highly Effective Look-fors on every descriptor.",
   "accent": "teal",
   "icon": "shield",
   "minutes": 12,
@@ -981,7 +981,7 @@ var FORMS = [
       },
       {
        "text": "Success criteria are posted in language students can use to judge their own work.",
-       "rule": "Criteria are written as observable indicators a student could check ('I have explained why...', 'My model shows...')."
+       "rule": "Criteria are written as observable descriptors a student could check ('I have explained why...', 'My model shows...')."
       },
       {
        "text": "Students, when asked, name what they are learning AND what success will look like.",
@@ -1470,7 +1470,7 @@ var FORMS = [
   "id": "nepf-specialized",
   "name": "NEPF Specialized Programs",
   "subtitle": "NEPF through the special-education lens (HLP-aligned)",
-  "description": "The NEPF Instructional Practice framework viewed through the High-Leverage Practices (HLPs) for special education. Each indicator carries its aligned HLPs and special-education look-fors distilled from the NDE examples-in-action, so observers can recognize effective practice for students with disabilities.",
+  "description": "The NEPF Instructional Practice framework viewed through the High-Leverage Practices (HLPs) for special education. Each descriptor carries its aligned HLPs and special-education look-fors distilled from the NDE examples-in-action, so observers can recognize effective practice for students with disabilities.",
   "accent": "coral",
   "icon": "shield",
   "minutes": 12,
@@ -2768,7 +2768,7 @@ var FORMS = [
   "id": "clarity",
   "name": "Teacher Clarity",
   "subtitle": "NEPF-aligned crosswalk · Revision 2",
-  "description": "Walkthrough focused on whether students know what they are learning, why it matters, and how they will demonstrate it. Six aligned NEPF indicators with explicit decision rules so two observers agree on what counts.",
+  "description": "Walkthrough focused on whether students know what they are learning, why it matters, and how they will demonstrate it. Six aligned NEPF descriptors with explicit decision rules so two observers agree on what counts.",
   "accent": "gold",
   "icon": "star",
   "minutes": 8,
@@ -2980,7 +2980,7 @@ var FORMS = [
   "icon": "eye",
   "minutes": 10,
   "isOfficial": true,
-  "source": "Crosswalk: NEPF IP Standards (NDE May 2022) × Hattie, J. & Yates, G. C. R. (2014). Visible Learning and the Science of How We Learn. Routledge. Revision 2 (book-grounded indicator set; IP 2.4 removed per peer-reviewed look-for research) — Draft for Review, 2025-26.",
+  "source": "Crosswalk: NEPF IP Standards (NDE May 2022) × Hattie, J. & Yates, G. C. R. (2014). Visible Learning and the Science of How We Learn. Routledge. Revision 2 (book-grounded descriptor set; IP 2.4 removed per peer-reviewed look-for research) — Draft for Review, 2025-26.",
   "standards": [
    {
     "code": "NEPF Standard 1",
@@ -3115,7 +3115,7 @@ var FORMS = [
        },
        {
         "text": "Success criteria are posted in language students can use to judge their own work.",
-        "rule": "Criteria are written as observable indicators a student could check ('I have explained why...', 'My model shows...')."
+        "rule": "Criteria are written as observable descriptors a student could check ('I have explained why...', 'My model shows...')."
        },
        {
         "text": "Students, when asked, name what they are learning AND what success will look like.",
@@ -4470,11 +4470,11 @@ function render(){
    return '<div class="sidehead'+(g.muted?' mutedhead':'')+'">'+esc(g.label)+'</div>'+items;
  }).join('');
  var leg=f.standards.map(function(s,i){var c=PALETTE[i%PALETTE.length];return '<span class="lchip"><span class="dot" style="background:'+c+';margin:0"></span>'+esc(s.code)+(s.name?' &middot; '+esc(s.name):'')+'</span>';}).join('');
- var body='<div class="fhead"><div><div class="nm">'+esc(f.name)+'<span class="catbadge">'+esc(catOf(f.id))+'</span></div><div class="st">'+esc(f.subtitle||'')+' &middot; '+f.standards.length+' standards &middot; '+indCount(f)+' indicators</div>'+(f.source?'<div class="src">Source: '+esc(f.source)+'</div>':'')+'</div>'+
+ var body='<div class="fhead"><div><div class="nm">'+esc(f.name)+'<span class="catbadge">'+esc(catOf(f.id))+'</span></div><div class="st">'+esc(f.subtitle||'')+' &middot; '+f.standards.length+' standards &middot; '+indCount(f)+' descriptors</div>'+(f.source?'<div class="src">Source: '+esc(f.source)+'</div>':'')+'</div>'+
    '<button class="btn pri dlbtn" data-act="word">Download this walkthrough (Word)</button></div><div class="legend">'+leg+'</div>';
  f.standards.forEach(function(s,i){
   var c=PALETTE[i%PALETTE.length];
-  body+='<div class="std"><div class="stdbar" style="background:'+c+'"><span class="code">'+esc(s.code)+'</span><span class="nm">'+esc(s.name||'')+'</span><span class="n">'+s.indicators.length+' indicators</span></div><div class="stdbody">';
+  body+='<div class="std"><div class="stdbar" style="background:'+c+'"><span class="code">'+esc(s.code)+'</span><span class="nm">'+esc(s.name||'')+'</span><span class="n">'+s.indicators.length+' descriptors</span></div><div class="stdbody">';
   s.indicators.forEach(function(it){
    var lfs=(it.lookFors||[]);
    var lfHtml=lfs.length?('<ul class="lf">'+lfs.map(function(x){
@@ -4505,7 +4505,7 @@ function paDoc(f){
  if(f.source)h+='<div class="pa-src">Source: '+esc(f.source)+'</div>';
  f.standards.forEach(function(s,i){var c=PALETTE[i%PALETTE.length];
   h+='<div class="pa-stdbar" style="background:'+c+'">'+esc(s.code)+' &mdash; '+esc(s.name||'')+'</div>';
-  h+='<table><tr class="hdr"><td style="width:34%">Indicator</td><td style="width:34%">Look-fors</td><td style="width:32%">Changes / comments</td></tr>';
+  h+='<table><tr class="hdr"><td style="width:34%">Descriptor</td><td style="width:34%">Look-fors</td><td style="width:32%">Changes / comments</td></tr>';
   s.indicators.forEach(function(it){
    h+='<tr><td><b style="color:'+c+'">'+esc(it.code)+'</b> <b>'+esc(it.name)+'</b>'+(it.artifactEvidence?' <i style="color:#5b3f7a">[artifact evidence]</i>':'')+(it.definition?'<br><span style="color:#555">'+esc(it.definition)+'</span>':'')+'</td><td>'+lfCell(it,f)+'</td><td class="chg">&nbsp;</td></tr>';
   });
@@ -4525,7 +4525,7 @@ function wordDoc(list){
   if(f.source)h+='<p style="font-size:8pt;color:#999;margin:0 0 8pt">Source: '+esc(f.source)+'</p>';
   f.standards.forEach(function(s,i){var c=PALETTE[i%PALETTE.length];
    h+='<p style="font-size:12pt;font-weight:bold;color:#ffffff;background:'+c+';padding:5pt 8pt;margin:10pt 0 0">'+esc(s.code)+' &mdash; '+esc(s.name||'')+'</p>';
-   h+='<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:10pt;margin-top:2pt"><tr style="background:#eef0f4"><td width="34%" style="font-weight:bold">Indicator</td><td width="34%" style="font-weight:bold">Look-fors</td><td width="32%" style="font-weight:bold">Changes / comments</td></tr>';
+   h+='<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:10pt;margin-top:2pt"><tr style="background:#eef0f4"><td width="34%" style="font-weight:bold">Descriptor</td><td width="34%" style="font-weight:bold">Look-fors</td><td width="32%" style="font-weight:bold">Changes / comments</td></tr>';
    s.indicators.forEach(function(it){
     h+='<tr><td valign="top"><b style="color:'+c+'">'+esc(it.code)+'</b> <b>'+esc(it.name)+'</b>'+(it.artifactEvidence?' <i style="color:#5b3f7a">[artifact evidence]</i>':'')+(it.definition?'<br><span style="color:#555">'+esc(it.definition)+'</span>':'')+'</td><td valign="top" style="color:#333">'+lfCell(it,f)+'</td><td valign="top" style="background:#fffdf5">&nbsp;</td></tr>';
    });
